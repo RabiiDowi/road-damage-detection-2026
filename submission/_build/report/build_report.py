@@ -377,8 +377,9 @@ for p in doc.paragraphs:
         p.paragraph_format.first_line_indent = Cm(-1.27)
         p.paragraph_format.space_after = Pt(6)
         p.paragraph_format.line_spacing = 1.1
-        for r in p.runs:
-            r.font.size = Pt(10)
+        from docx.text.run import Run
+        for r_el in p._p.iter(qn("w:r")):          # includes runs inside hyperlinks
+            Run(r_el, p).font.size = Pt(10)
 
 # -- equations: centre the display-math paragraphs
 for p in doc.paragraphs:
