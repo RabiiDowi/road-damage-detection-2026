@@ -51,3 +51,6 @@ submission/_build/node_modules/
 
 # Personal presentation preparation (kept local, not public)
 submission/3_PERSONAL_PREPARATION/
+
+# Local tool settings
+.claude/
