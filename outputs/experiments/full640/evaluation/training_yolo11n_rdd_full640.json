@@ -1,0 +1,22 @@
+{
+  "model": "yolo11n",
+  "pretrained": "yolo11n.pt",
+  "run_dir": "/Users/rabii/Desktop/road_damage_detection_2026/outputs/experiments/full640/runs/yolo11n_rdd_full640",
+  "weights": "/Users/rabii/Desktop/road_damage_detection_2026/outputs/experiments/full640/models/yolo11n_rdd_full640.pt",
+  "epochs_requested": 60,
+  "imgsz": 640,
+  "batch": 8,
+  "device": "mps",
+  "amp": false,
+  "fraction": 1.0,
+  "train_time_min": 288.8,
+  "final_metrics": {
+    "metrics/precision(B)": 0.5059,
+    "metrics/recall(B)": 0.3741,
+    "metrics/mAP50(B)": 0.4196,
+    "metrics/mAP50-95(B)": 0.1683,
+    "fitness": 0.1683
+  },
+  "best_epoch": 51,
+  "note": "Paused by user after epoch 43 (12531 s) and resumed with --resume (epochs 44-60: 4798 s). train.py recorded only the post-resume 80.3 min; total corrected. A partly-run epoch 44 (~3 min) before the pause is not counted."
+}

@@ -1,0 +1,286 @@
+{
+ "slides": [
+  {
+   "n": 1,
+   "title": "Explainable Road Damage Detection",
+   "dur": 15,
+   "say": "Good morning. My project is about finding road damage automatically in ordinary dashcam photos, and doing it in a way that people can actually trust. So it is not only a detector. For every detection it shows where the evidence is, gives a confidence number that means what it says, estimates how severe the damage looks and suggests a maintenance action. All of this runs inside a web application.",
+   "point": "The detection and HiResCAM heatmap on the right. They are real outputs of the final model on a held-out Japanese image.",
+   "transition": "Let me start with why this problem matters."
+  },
+  {
+   "n": 2,
+   "title": "Problem, objectives and research questions",
+   "dur": 40,
+   "say": "Today, road inspection mostly means people driving around and looking. That is slow, so roads are checked rarely, and small cracks turn into potholes in between. Cameras are everywhere, so a model could do the first pass. But an engineer will not act on a box alone. They will ask: why did the model flag this, and how sure is it? That gives my four objectives: detect four damage types, explain every detection, make the confidence trustworthy, and deploy it as a real application. And it gives three research questions: which data and training choices really help, can the confidence be trusted, and does the model still work in a country it has never seen?",
+   "point": "Start with 'Why this matters' on the left. Then touch each card as you name it: Detect, Explain, Trust, Deploy. Finish on the three research-question boxes at the bottom.",
+   "transition": "All of this depends on the data, so let me show what we trained on."
+  },
+  {
+   "n": 3,
+   "title": "RDD2022 data and leakage prevention",
+   "dur": 45,
+   "say": "The data is RDD2022, a public dataset of road images from several countries. I use four classes: longitudinal, transverse and alligator cracks, and potholes. I started with Czech and Indian images, and later added Japan and the United States. China MotorBike I kept completely aside as a country the model never trains on. One detail matters a lot here. Dashcam images come in sequences, so neighbouring frames are almost identical. If you split randomly, near-copies end up in both training and test, and the results look better than they really are. So I split in blocks of 25 consecutive frames, and automated tests check that no block appears in two splits. I also checked that no test image is byte-identical to a training image. The final test set pools all four countries: 2,448 images with 4,848 damage boxes.",
+   "point": "The four example images with their ground-truth boxes, then the test-set table, especially the pooled row and China MotorBike.",
+   "transition": "With the data in place, here is how the whole system fits together."
+  },
+  {
+   "n": 4,
+   "title": "End-to-end system pipeline",
+   "dur": 35,
+   "say": "Here is what happens to one photo. It arrives by upload or from the phone camera, with GPS if available. YOLO11s finds the damage and gives each box a raw score. Calibration turns that score into an honest probability that the detection is right. Simple rules then judge how severe the damage looks and suggest a repair. HiResCAM adds one heatmap per detection. Everything is saved as a report and shown in the web interface, on the map and in the history. One photo takes about a third of a second, and most of that is the explanations: the detector alone needs 35 milliseconds.",
+   "point": "Trace one photo along the top row from left to right, then down to HiResCAM and across to the web interface. Finish on the 324 ms box.",
+   "transition": "The detector in the middle came out of a series of controlled experiments."
+  },
+  {
+   "n": 5,
+   "title": "Controlled experiments: what improved the model",
+   "dur": 50,
+   "say": "I trained 14 models on free Kaggle GPUs. I changed one thing at a time and compared models with a paired bootstrap over frame groups, so every difference comes with a confidence interval. This chart shows mAP50 on each test set as development went on. One important point: each colour is always exactly the same test images, so you can compare along one colour, but not between colours. The first models were trained only on Czech and Indian data. They do reasonably on their own test set but collapse on Japan and the US. Adding Japanese data was the biggest step. Against a control with an identical recipe it gains 0.069 on Czech plus India, and it transfers far better to countries it never saw. Adding US data then gave plus 0.15 on the US test, and the larger YOLO11s gave a smaller but statistically significant gain.",
+   "point": "Walk along the bars from left to right. Point at the jump at '+ Japan', then the three findings on the right.",
+   "transition": "So how did I choose the final model without fooling myself?"
+  },
+  {
+   "n": 6,
+   "title": "YOLO11 and final model selection",
+   "dur": 55,
+   "say": "First, what the labels on this chart mean. Each letter is a step in my experiments. B1 is the small YOLO11n trained on Czech, Indian and Japanese data. B2 adds the US data. B3 is B2 with larger, 768-pixel images. C1 is the bigger YOLO11s, trained on the same data as B2. A seed is a repeat of exactly the same training with a different random starting point, so seed 0, 1 and 2 show how much a result moves just by chance. To pick the final model, I fixed the rule before the last results: the highest mAP50 on validation data from all four countries, with no test set involved. Both YOLO11s seeds beat every YOLO11n run, even at 768 pixels, so this is not a lucky seed. I selected YOLO11s seed 1, at 0.613. To be fair, picking the better of two seeds is slightly optimistic, and that seed is the weaker one on the unseen country.",
+   "point": "Point at the bar labels while naming B1, B2, B3 and C1, then at the two orange C1 bars, then at the selection-rule box.",
+   "transition": "Here is how that final model performs on held-out data."
+  },
+  {
+   "n": 7,
+   "title": "Final results and unseen-country generalisation",
+   "dur": 45,
+   "say": "On the pooled four-country test, the final model reaches an mAP50 of 0.605 and an F1 of 0.607, with a bootstrap interval from 0.588 to 0.623. Alligator and longitudinal cracks are the easiest. Potholes are the hardest, with a recall of 0.46, partly because many are small and far away. These counts are pooled over all images, not averaged over countries. On the right is China MotorBike, which the model never saw. Precision stays reasonable, but recall drops from 0.58 to 0.23, and most pothole detections there are false positives. So the model clearly works best on roads like the ones it was trained on, and I would not deploy it in a new country without some local data.",
+   "point": "The overall row of the table, the pothole row, then the in-domain versus China MotorBike chart, especially recall.",
+   "transition": "A second question is whether the confidence numbers can be trusted."
+  },
+  {
+   "n": 8,
+   "title": "Confidence calibration",
+   "dur": 45,
+   "say": "The grey line shows the raw YOLO scores. It sits above the diagonal, which means the model is under-confident: detections scored around 0.55 are actually correct about 70 percent of the time. That matters, because the user sees that number. So I fitted a small per-class Platt scaling on validation data only. The orange line now sits on the diagonal, and the expected calibration error on the test set drops from 0.137 to 0.013. Because the mapping only rescales the score, it changes the number shown, not which detections are kept. I also tried tuning the thresholds per class, but in cross-validation it gave no gain, so I kept the default of 0.25. Detections under 50 percent calibrated confidence get a 'verify manually' flag, and they really are wrong more often: 41 percent precision against 72 percent. On the unseen country, calibration helps overall, but potholes stay over-confident.",
+   "point": "Left plot: grey versus orange line against the dashed diagonal. Then the ECE numbers and the verify-flag result.",
+   "transition": "Confidence tells you how much to trust a detection. The explanation tells you why the model made it."
+  },
+  {
+   "n": 9,
+   "title": "HiResCAM explanations and faithfulness test",
+   "dur": 50,
+   "say": "For explanations I use HiResCAM, computed separately for every detection. It multiplies the gradient of that detection's score with the feature maps element by element. Unlike standard Grad-CAM, which averages the gradients first, it keeps the spatial detail of where the score came from. This example is from China MotorBike: each crack gets its own heatmap. But a nice-looking heatmap is not proof, so I tested it. The deletion test removes the pixels the heatmap ranks highest and measures how much the detection's score falls. Removing just one percent of the image drops the score by 96 percent, against 80 percent for random pixels removed from the same box. The difference is about 16 points, with a confidence interval of 11 to 22 and a p-value around ten to the minus eleven. EigenCAM, which is not specific to one detection, barely moves the score. The caveat is that this shows the explanation is faithful to the model, not that the model is right.",
+   "point": "The two heatmaps first, then the deletion chart: the orange line against the black matched-random line at 1%.",
+   "transition": "Once a detection is found and explained, the system turns it into an actionable suggestion."
+  },
+  {
+   "n": 10,
+   "title": "Apparent severity and maintenance recommendations",
+   "dur": 35,
+   "say": "Severity is deliberately simple and transparent. For potholes and alligator cracks I use the box area relative to the road region. For linear cracks I use the length relative to the road width. The thresholds are the median and the 85th percentile of the training annotations, which gives Low, Medium and High, and a defect is raised one level when two or more others are close by. Each class and level maps to a maintenance action. I call it apparent severity because there is no depth or camera calibration. As a check, severity from the predicted box matched severity from the true box for 88 percent of correct detections.",
+   "point": "The rule diagram on the left, then the recommendation table, then the 88% check.",
+   "transition": "All of this is visible in the application."
+  },
+  {
+   "n": 11,
+   "title": "The application: FastAPI + React",
+   "dur": 25,
+   "say": "This is the actual application, built with FastAPI and React. The dashboard summarises all reports. The report page shows the original image, the detections and the explanation side by side, with calibrated and raw confidence. The map places reports by GPS. And the model page shows the measured results, which the backend serves only if the evaluation files match the exact weights that are loaded.",
+   "point": "Go around the four screenshots: dashboard, report, map, model page.",
+   "transition": "Rather than only showing screenshots, let me show it live."
+  },
+  {
+   "n": 12,
+   "title": "Live demo",
+   "dur": 120,
+   "say": "(Follow the live demonstration script below.)",
+   "point": "Switch to the browser at http://localhost:8000.",
+   "transition": "Let me come back to the slides and be clear about what the system cannot do yet."
+  },
+  {
+   "n": 13,
+   "title": "Limitations and future work",
+   "dur": 30,
+   "say": "There are real limitations. Earlier recipe decisions looked at test results, so the test numbers are slightly optimistic, even though the final selection used validation only. Most experiments have only one or two seeds. Generalisation to a new country is weak, and the calibration does not transfer for potholes. Severity is relative image size, based on Czech and Indian annotations, not a physical measurement. And the RDD2022 labels are noisy. As next steps, I would add local data from the target country, try a small-object head or tiled inference for thin cracks and small potholes, and calibrate severity against real measurements.",
+   "point": "The two columns: limitations on the left, future work on the right.",
+   "transition": "To wrap up."
+  },
+  {
+   "n": 14,
+   "title": "Conclusion",
+   "dur": 20,
+   "say": "To sum up. More diverse data mattered more than anything else. The final model reaches 0.605 mAP50 and 0.607 F1 across four countries. Calibration makes the confidence honest. The HiResCAM explanations pass a faithfulness test. And it all runs as a usable application in about a third of a second per image. Thank you. I am happy to take questions.",
+   "point": "The four takeaways.",
+   "transition": "(Questions.)"
+  }
+ ],
+ "demo": [
+  [
+   "Before the talk",
+   "Run ./start.sh in the project folder and open http://localhost:8000. Keep the folder submission/2_PRESENTATION_DAY/demo_images open; it holds held-out test images the model was never trained on, plus one non-image file. Close other heavy apps."
+  ],
+  [
+   "0:00-0:20  Analyze",
+   "Click Analyze. Click 'Choose file' and pick China_MotorBike_000513.jpg (unseen country). Optionally type a latitude and longitude. Click Analyze image. Say: 'This image is from China MotorBike, a country the model never saw.'"
+  ],
+  [
+   "0:20-0:50  Read the result",
+   "Point at the boxes. Then point at the summary: damage type, calibrated confidence with the raw score underneath, severity and the suggested action. Say: 'The calibrated 90% means about nine out of ten detections like this are correct; the raw YOLO score was 0.75.'"
+  ],
+  [
+   "0:50-1:15  Explanation",
+   "In Visual comparison, click a detection chip, e.g. '#2 Transverse Crack'. Say: 'Each detection has its own HiResCAM heatmap; the heat sits on the crack itself.' Scroll to the detection cards: severity basis, heatmap share in the box, and the 'verify manually' flag if one appears."
+  ],
+  [
+   "1:15-1:35  Map and history",
+   "Click Map: the new report appears as a marker. Click History and set severity to High: the list filters. Open one older report to show it is saved."
+  ],
+  [
+   "1:35-1:55  Model page",
+   "Click Model. Point at 'weights + calibration fingerprint verified' and the per-class table. Say: 'These are the measured numbers from the evaluation files, shown only for the exact weights that are loaded.'"
+  ],
+  [
+   "1:55-2:00  Close",
+   "Return to the slides. Optional, only if time allows: upload notes_not_an_image.txt to show the clear error message."
+  ],
+  [
+   "If something fails",
+   "Do not debug live. Go to backup slide 17 (application screenshots) and describe the same steps from the screenshots."
+  ]
+ ],
+ "qa": [
+  [
+   "Why YOLO and not a two-stage detector like Faster R-CNN, or a transformer like RT-DETR?",
+   "The goal was a lightweight model that runs in real time on a laptop and can be explained per detection. YOLO11 is a strong one-stage, anchor-free detector with good accuracy for its size and a mature training pipeline. Two-stage or transformer detectors could be more accurate on small objects, but they are heavier and were out of scope on free GPU time. I mention them as future work rather than claiming YOLO is best."
+  ],
+  [
+   "What does mAP50 mean, and why did you select on mAP50 rather than mAP50:95?",
+   "mAP50 is the mean over classes of the area under the precision-recall curve, counting a detection as correct if it has the right class and IoU of at least 0.5 with a ground-truth box. mAP50:95 averages over IoU thresholds from 0.5 to 0.95. Road-damage boxes, especially crack extents, are annotated loosely, so strict IoU mostly measures label noise. mAP50 is also the RDD convention. mAP50:95 was the first tie-breaker in the selection rule, and I report both."
+  ],
+  [
+   "What is the difference between mAP and the precision, recall and F1 you report?",
+   "mAP summarises the whole precision-recall curve over all confidence thresholds. P, R and F1 are measured at one operating point, the deployed threshold of 0.25 with the app's own post-processing. That is what a user actually experiences."
+  ],
+  [
+   "Explain how YOLO11 is built.",
+   "A convolutional backbone with C3k2 blocks extracts features, an SPPF block pools context and a C2PSA block adds spatial attention. A feature-pyramid neck combines three scales, and a decoupled anchor-free head predicts class scores and box distances at each location, with Distribution Focal Loss for the box. Training uses a task-aligned assigner, which ties the class score to box quality. That partly explains why raw scores are low."
+  ],
+  [
+   "Why are YOLO's raw confidence scores under-confident?",
+   "With the task-aligned assigner, the classification target for a positive location is scaled by its IoU with the ground truth, so the class score learns to track localisation quality, not only correctness. Correct but loosely localised detections get moderate scores. The reliability diagram confirms it: detections scored around 0.55 are correct about 70% of the time."
+  ],
+  [
+   "What is calibration, and how is ECE computed?",
+   "A model is calibrated if, among detections with confidence p, a fraction p is correct. ECE splits detections into confidence bins and takes the detection-weighted average gap between mean confidence and observed precision in each bin. Our pooled test ECE goes from 0.137 raw to 0.013 calibrated."
+  ],
+  [
+   "What exactly is Platt scaling, and why per class?",
+   "Platt scaling fits a logistic regression on the logit of the raw score: calibrated = sigmoid(a times logit(s) plus b). I fitted one per class on validation detections labelled correct or incorrect at IoU 0.5. Per class was chosen because classes differ in how under-confident they are. To be precise: in 5-fold grouped cross-validation its Brier score (0.15148) is practically tied with global Platt (0.15151). It has slightly lower ECE (0.020 vs 0.022), and Brier was the criterion fixed before fitting."
+  ],
+  [
+   "Why not isotonic regression, which had the lowest ECE?",
+   "Isotonic had the lowest cross-validated ECE (0.009) but a worse Brier score (0.15200). It is a step function that can overfit with few detections per class, and Brier, which also rewards sharpness, was the criterion chosen in advance. Platt is also smooth and keeps the score order strictly."
+  ],
+  [
+   "Does calibration change the detections or the mAP?",
+   "No. The map is strictly increasing within each class, so the ranking of detections does not change and AP is unchanged. The deployed threshold is applied to the raw score, so the same boxes are kept. A test in the code checks this. Calibration only changes the confidence number the user sees."
+  ],
+  [
+   "What is HiResCAM and how is it different from Grad-CAM?",
+   "Both use gradients of a target score with respect to a convolutional feature map. Grad-CAM first averages the gradients over space to one weight per channel, then takes a weighted sum of the feature maps. HiResCAM multiplies gradients and activations element by element before summing over channels, so it keeps location-specific detail. For each detection, the target is that detection's own class score at its box, so every box gets its own map."
+  ],
+  [
+   "How does your deletion test work, and why the matched random control?",
+   "For each detection, I grey out the 1–20% of image pixels the heatmap ranks highest, re-run the model, and measure the relative drop of that detection's score. A plain random baseline is unfair, because removing any pixels inside the box hurts the score. So the matched control removes the same number of random pixels, with the same share inside the box as HiResCAM. HiResCAM still wins: at 1%, a 96.2% drop vs 80.0%, a difference of +16.3 points [10.8, 22.0], Wilcoxon p = 1.4e-11 over 65 detections."
+  ],
+  [
+   "Is a deletion test enough to prove the explanation is correct?",
+   "No. It shows faithfulness: the highlighted pixels really drive the model's score. It does not show the model is right, and greying pixels creates out-of-distribution inputs. The test also used 40 Czech and Indian images only. I state these caveats in the report."
+  ],
+  [
+   "Why did your first explanations get invalidated?",
+   "In an earlier audit, the v1 explanations turned out not to be faithful to individual detections, because the target was not tied to the specific box. I documented that, re-implemented them as detection-targeted HiResCAM, and only report the v2 results."
+  ],
+  [
+   "What is a paired bootstrap, and why resample frame groups instead of images?",
+   "I resample test units with replacement many times, recompute both models' metric on the same resample, and take the 2.5 and 97.5 percentiles of the difference. Pairing removes the variation that comes from which images happened to be drawn. Neighbouring dashcam frames are strongly correlated, so resampling single images would understate the uncertainty. I resample blocks of 25 frames instead."
+  ],
+  [
+   "Your confidence intervals cover test-set sampling. What about training randomness?",
+   "They do not cover it, and I say so. For training variability I repeated key models with different seeds: 3 seeds for B1, 2 for B2 and C1. For example, C1's test mAP50 standard deviation across seeds is at most 0.006 in-domain, but 0.019 on China MotorBike."
+  ],
+  [
+   "What is repeat-factor sampling and did it help?",
+   "It is from LVIS. Images that contain rare classes are repeated in each epoch, with a repeat factor of max(1, sqrt(t / f)), where f is the class frequency and t = 0.5. On Czech and India it did not significantly change mAP, but it doubled transverse-crack recall at the operating point (0.16 to 0.32). With Japanese data it helped on Czech and India (+0.034 [+0.007, +0.057]), so I kept it."
+  ],
+  [
+   "How did you prevent data leakage?",
+   "Three ways. First, splitting in blocks of 25 consecutive frames per country, with tests that no block appears in two splits. Second, China MotorBike never enters any training or validation list, which is also tested. Third, an MD5 check that no evaluation image is byte-identical to any of the 12,793 training images. The fixed test sets are byte-identical across all experiments."
+  ],
+  [
+   "Were the test sets ever used to make decisions?",
+   "Yes, and I disclose it. In Sessions 1 and 2, decisions such as keeping RFS and adding Japanese and US data were informed by test-set results, and China MotorBike scores were visible at the time. From Session 3 onward, model, seed, calibration and threshold choices used validation only, under a rule written before the results. So the in-domain test numbers are slightly optimistic. Those were coarse data choices, not fine hyperparameter tuning."
+  ],
+  [
+   "Then is China MotorBike really an unseen test?",
+   "It was never used for training, validation, calibration, thresholds or the final selection, and no training image comes from it. But its scores were visible during the early recipe decisions, so I call it unseen-country rather than perfectly blind. Notably, the final seed was chosen even though it is the weaker seed on China MotorBike, which shows that set did not drive the selection."
+  ],
+  [
+   "Why can't you compare the early Czech+India result directly with your final 0.605?",
+   "They are measured on different test sets. The early models were evaluated on the Czech+India test (452 images), and the final number pools four countries (2,448 images). Like-for-like, on the same Czech+India test the final model family scores 0.495, against 0.364 for the baseline recipe. The development chart therefore only compares within one test set."
+  ],
+  [
+   "Why YOLO11s and not YOLO11n at a higher resolution, which is faster?",
+   "On validation, YOLO11n at 768 px reached 0.604, below both YOLO11s seeds (0.606 and 0.613). The YOLO11s seed 1 minus 768-px difference was +0.009 [-0.001, +0.020], borderline. YOLO11s costs 34.6 ms instead of 16.5 ms per image on the M1 GPU. Inside a 324 ms request dominated by explanations, that was acceptable."
+  ],
+  [
+   "Did you pick the best seed? Isn't that cherry-picking?",
+   "The rule said to pick the highest validation mAP50, so seed 1 (0.613 vs 0.606) was chosen. That is slightly optimistic, and I say so. I report both seeds on test and the seed mean (C1: 0.495 / 0.568 / 0.633 / 0.277 on CI / Japan / US / China MotorBike). After selection I saw that seed 1 is weaker on China MotorBike (-0.026), and by protocol that did not change the choice."
+  ],
+  [
+   "Why did you keep the default threshold of 0.25 after doing threshold optimisation?",
+   "I tuned per-class F1-optimal thresholds on validation, but in 5-fold grouped cross-validation the out-of-fold F1 was 0.6080 for per-class against 0.6088 for the default. Tuning gave no real gain, so the simpler default was kept. I disclose that the default was added as a candidate after seeing the CV results. On test, the two differ by 0.001 F1."
+  ],
+  [
+   "Your precision is 0.63. Isn't that too low for real use?",
+   "It is moderate. Part of it is the data: RDD2022 boxes are drawn loosely and inconsistently across countries, so some 'false positives' are unlabelled or differently boxed damage. If precision matters more, there is a validated operating point with P 0.697 and R 0.505 on test, but it misses more damage. The app instead keeps recall and flags low-confidence detections for verification; flagged detections have 0.41 precision against 0.72 for unflagged ones."
+  ],
+  [
+   "Why are potholes the hardest class?",
+   "Many potholes in these images are small and far away, which is hard at 640 px. They also vary a lot in appearance (water, shadows, patches), and they are fewer: 646 test boxes, of which only 18 are in the US. Pothole recall is 0.46 and AP50 0.495."
+  ],
+  [
+   "How does the model fail in a new country, and what would you do about it?",
+   "On China MotorBike, recall drops to 0.23 while precision stays at 0.53. The model misses damage that looks different, from a different camera height and road surface. Pothole precision falls to 0.14. The fix is data: even a modest set of labelled local images, since adding Japan and the US gave the largest gains in this project."
+  ],
+  [
+   "How is severity computed, and how did you validate it?",
+   "Potholes and alligator cracks use box area as a share of the road region; linear cracks use length relative to the road. Thresholds at the 50th and 85th percentile of training annotations give Low, Medium and High, raised one level if two or more other defects are nearby. There is no ground truth for severity, so I checked consistency: for correct detections, severity from the predicted box equals severity from the true box 88.0% of the time and is always within one level. It is apparent size, not physical severity."
+  ],
+  [
+   "Are the maintenance recommendations engineering advice?",
+   "No. They are a transparent rule table per class and severity, based on common pavement practice, for example crack sealing for low linear cracks and full-depth repair for high alligator cracking. The app shows a disclaimer that an on-site inspection must confirm them."
+  ],
+  [
+   "How do you make sure the app uses the right model and calibration?",
+   "The calibration file stores the SHA-256 of the weights it was fitted for, and the app applies it only if the hash matches. The performance page also serves evaluation results only for the exact weights loaded. The final weights' SHA-256 starts with 6aac96cb. Automated tests check both."
+  ],
+  [
+   "How fast is it, and could it run on a phone or edge device?",
+   "On an Apple M1, inference takes 35 ms on the GPU and 107 ms on the CPU. A full request including HiResCAM and saving takes 324 ms. The model is 19.2 MB with 9.4 M parameters and 21.7 GFLOPs. Real-time detection on an edge device is plausible; the per-detection explanations are the expensive part and could be computed on demand."
+  ],
+  [
+   "What are the main threats to validity?",
+   "Test-set reuse in the early sessions, few seeds, noisy and inconsistent labels across countries, an explanation test on Czech+India images only, severity thresholds from Czech+India annotations, and calibration that does not transfer out of domain for potholes. Each is stated in the report's limitations."
+  ],
+  [
+   "If you had one more week, what would you do first?",
+   "Collect and label a small set of images from the target region, since data diversity gave the largest gains. Then evaluate tiled inference or a P2 small-object head for thin cracks and small potholes. Validation selection and the same statistical protocol would stay unchanged."
+  ],
+  [
+   "What was your own main contribution, beyond training a YOLO model?",
+   "The rigour around it: leakage-safe splits with tests, controlled comparisons with paired bootstrap CIs and seeds, a validation-only selection rule written in advance, calibrated confidence with a verification flag, explanations tested for faithfulness rather than just shown, and an application that refuses to show metrics or calibration for the wrong weights."
+  ]
+ ],
+ "talk_seconds": 490,
+ "demo_seconds": 120
+}

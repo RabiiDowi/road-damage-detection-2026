@@ -1,0 +1,64 @@
+# =====================================================================
+# Rule-based severity estimation (PROTOTYPE, not validated against
+# field measurements). See docs/SEVERITY_AND_RECOMMENDATIONS.md.
+#
+# For each detection we compute a single size metric, chosen per class:
+#   area_ratio   = box_area / road_area
+#   length_ratio = max(box_w / image_width, box_h / road_height)
+# where the "road area" is approximated as the bottom `road_region_fraction`
+# of the image (RDD2022 images are forward-facing dash-cam views in which
+# the road occupies roughly the lower part of the frame),
+# road_height = image_height * road_region_fraction.
+#
+# The metric is compared with two thresholds [low_max, medium_max]:
+#   metric <  low_max            -> Low
+#   low_max <= metric < medium_max -> Medium
+#   metric >= medium_max         -> High
+# =====================================================================
+
+road_region_fraction: 0.6
+
+# Thresholds are CALIBRATED ON THE TRAINING ANNOTATIONS (ml/analyze_box_sizes.py):
+#   low_max    = median (p50) of the metric over ground-truth boxes of that class
+#   medium_max = 85th percentile
+# i.e. "High" = among the largest ~15% of defects of that type seen in RDD2022
+# (Czech + India subset). This is a relative, data-driven scale - NOT an
+# engineering severity standard. Linear crack thresholds use the pooled
+# longitudinal + transverse distribution. Re-run the script after changing data.
+classes:
+  pothole:
+    metric: area_ratio
+    thresholds: [0.013, 0.063]   # p50 / p85 of pothole box area as share of road area
+  alligator_crack:
+    metric: area_ratio
+    thresholds: [0.14, 0.32]     # p50 / p85
+  longitudinal_crack:
+    metric: length_ratio
+    thresholds: [0.24, 0.36]     # p50 / p85 of pooled linear-crack extent
+  transverse_crack:
+    metric: length_ratio
+    thresholds: [0.24, 0.36]
+  crack:                          # used if the reduced 2-class scope is enabled
+    metric: length_ratio
+    thresholds: [0.24, 0.36]
+
+default:
+  metric: area_ratio
+  thresholds: [0.02, 0.08]
+
+# Escalation for clustered damage: if a detection has at least
+# `min_neighbours` other detections whose box centres lie within
+# `radius_ratio` * image diagonal, its severity is raised by one level.
+clustering:
+  enabled: true
+  min_neighbours: 2
+  radius_ratio: 0.25
+
+# Confidence is NOT used to change severity (a less confident detection is
+# not a less severe defect). Instead, detections below this confidence are
+# flagged "needs_verification" in the output.
+# The final model ships a per-class calibration (models/<weights>.calibration.json), so the
+# confidence compared here is the calibrated probability that the detection is correct:
+# detections that are more likely wrong than right (< 0.50) are flagged. (Was 0.40 on raw
+# scores for the previous, uncalibrated model.)
+verification_confidence: 0.50

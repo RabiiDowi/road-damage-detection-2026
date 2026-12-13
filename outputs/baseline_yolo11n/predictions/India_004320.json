@@ -1,0 +1,123 @@
+{
+  "image": "demo_images/India_004320.jpg",
+  "image_size": {
+    "width": 720,
+    "height": 720
+  },
+  "num_detections": 2,
+  "detections": [
+    {
+      "index": 1,
+      "class_id": 0,
+      "class_name": "longitudinal_crack",
+      "confidence": 0.4147,
+      "bbox": [
+        328.0,
+        479.1,
+        398.8,
+        657.8
+      ],
+      "severity": "High",
+      "severity_details": {
+        "level": "High",
+        "metric": "length_ratio",
+        "metric_value": 0.41366,
+        "thresholds": [
+          0.24,
+          0.36
+        ],
+        "base_level": "High",
+        "escalated_by_cluster": false,
+        "neighbours": 1,
+        "needs_verification": false,
+        "explanation": "length_ratio = 0.414 (share of road-region width/height); thresholds Low < 0.24 <= Medium < 0.36 <= High -> High"
+      },
+      "recommendation": {
+        "label": "Suggested maintenance action",
+        "action": "Consider resurfacing; a structural inspection may be required.",
+        "priority": "urgent",
+        "rule_group": "linear_crack",
+        "disclaimer": "Automated suggestion from an image-based prototype. Not a professional engineering diagnosis; confirm with an on-site inspection."
+      },
+      "area_ratio": 0.02441,
+      "explanation": {
+        "method": "gradcam",
+        "matched_iou": 0.999,
+        "matched_score": 0.415,
+        "energy_in_box": 0.929
+      }
+    },
+    {
+      "index": 2,
+      "class_id": 3,
+      "class_name": "pothole",
+      "confidence": 0.3005,
+      "bbox": [
+        272.6,
+        488.0,
+        354.0,
+        523.0
+      ],
+      "severity": "Low",
+      "severity_details": {
+        "level": "Low",
+        "metric": "area_ratio",
+        "metric_value": 0.00916,
+        "thresholds": [
+          0.013,
+          0.063
+        ],
+        "base_level": "Low",
+        "escalated_by_cluster": false,
+        "neighbours": 1,
+        "needs_verification": true,
+        "explanation": "area_ratio = 0.009 (share of road area); thresholds Low < 0.013 <= Medium < 0.063 <= High -> Low; confidence below 0.40, manual verification advised"
+      },
+      "recommendation": {
+        "label": "Suggested maintenance action",
+        "action": "Monitor and schedule minor patching.",
+        "priority": "routine",
+        "rule_group": "pothole",
+        "disclaimer": "Automated suggestion from an image-based prototype. Not a professional engineering diagnosis; confirm with an on-site inspection."
+      },
+      "area_ratio": 0.0055,
+      "explanation": {
+        "method": "gradcam",
+        "matched_iou": 0.998,
+        "matched_score": 0.3,
+        "energy_in_box": 0.949
+      }
+    }
+  ],
+  "overall_severity": "High",
+  "overall_priority": "urgent",
+  "explanation_method": "gradcam",
+  "timings_ms": {
+    "detection": 1647.1,
+    "severity_and_rules": 0.06,
+    "explanation": 199.0
+  },
+  "model": {
+    "weights": "/Users/rabii/Desktop/road_damage_detection_2026/models/yolo11n_rdd.pt",
+    "name": "yolo11n_rdd.pt",
+    "classes": [
+      "longitudinal_crack",
+      "transverse_crack",
+      "alligator_crack",
+      "pothole"
+    ],
+    "conf_threshold": 0.25,
+    "iou_threshold": 0.5,
+    "imgsz": 512,
+    "device": "mps",
+    "size_mb": 5.49
+  },
+  "outputs": {
+    "annotated": "/Users/rabii/Desktop/road_damage_detection_2026/outputs/predictions/India_004320_detection.jpg",
+    "explanation": "/Users/rabii/Desktop/road_damage_detection_2026/outputs/explanations/India_004320_explanation.jpg",
+    "per_detection": [
+      "/Users/rabii/Desktop/road_damage_detection_2026/outputs/explanations/per_detection/India_004320_det1.jpg",
+      "/Users/rabii/Desktop/road_damage_detection_2026/outputs/explanations/per_detection/India_004320_det2.jpg"
+    ]
+  }
+}

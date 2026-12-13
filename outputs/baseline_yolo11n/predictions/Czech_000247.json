@@ -1,0 +1,81 @@
+{
+  "image": "demo_images/Czech_000247.jpg",
+  "image_size": {
+    "width": 600,
+    "height": 600
+  },
+  "num_detections": 1,
+  "detections": [
+    {
+      "index": 1,
+      "class_id": 0,
+      "class_name": "longitudinal_crack",
+      "confidence": 0.354,
+      "bbox": [
+        70.3,
+        411.6,
+        192.6,
+        515.0
+      ],
+      "severity": "Medium",
+      "severity_details": {
+        "level": "Medium",
+        "metric": "length_ratio",
+        "metric_value": 0.28722,
+        "thresholds": [
+          0.24,
+          0.36
+        ],
+        "base_level": "Medium",
+        "escalated_by_cluster": false,
+        "neighbours": 0,
+        "needs_verification": true,
+        "explanation": "length_ratio = 0.287 (share of road-region width/height); thresholds Low < 0.24 <= Medium < 0.36 <= High -> Medium; confidence below 0.40, manual verification advised"
+      },
+      "recommendation": {
+        "label": "Suggested maintenance action",
+        "action": "Crack sealing plus a pavement condition inspection.",
+        "priority": "planned",
+        "rule_group": "linear_crack",
+        "disclaimer": "Automated suggestion from an image-based prototype. Not a professional engineering diagnosis; confirm with an on-site inspection."
+      },
+      "area_ratio": 0.03513,
+      "explanation": {
+        "method": "gradcam",
+        "matched_iou": 0.999,
+        "matched_score": 0.354,
+        "energy_in_box": 0.988
+      }
+    }
+  ],
+  "overall_severity": "Medium",
+  "overall_priority": "planned",
+  "explanation_method": "gradcam",
+  "timings_ms": {
+    "detection": 1012.6,
+    "severity_and_rules": 0.05,
+    "explanation": 118.3
+  },
+  "model": {
+    "weights": "/Users/rabii/Desktop/road_damage_detection_2026/models/yolo11n_rdd.pt",
+    "name": "yolo11n_rdd.pt",
+    "classes": [
+      "longitudinal_crack",
+      "transverse_crack",
+      "alligator_crack",
+      "pothole"
+    ],
+    "conf_threshold": 0.25,
+    "iou_threshold": 0.5,
+    "imgsz": 512,
+    "device": "mps",
+    "size_mb": 5.49
+  },
+  "outputs": {
+    "annotated": "/Users/rabii/Desktop/road_damage_detection_2026/outputs/predictions/Czech_000247_detection.jpg",
+    "explanation": "/Users/rabii/Desktop/road_damage_detection_2026/outputs/explanations/Czech_000247_explanation.jpg",
+    "per_detection": [
+      "/Users/rabii/Desktop/road_damage_detection_2026/outputs/explanations/per_detection/Czech_000247_det1.jpg"
+    ]
+  }
+}

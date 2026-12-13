@@ -1,0 +1,23 @@
+# Python 3.10-3.13 (3.12 used in development). Install from the repo root:
+#   pip install -r backend/requirements.txt && pip install -e .
+torch>=2.2
+torchvision>=0.17
+ultralytics>=8.3.0,<9
+opencv-python-headless>=4.9
+numpy>=1.26
+pandas>=2.1
+matplotlib>=3.8
+pyyaml>=6.0
+remotezip>=0.12         # partial dataset download
+fastapi>=0.110
+uvicorn[standard]>=0.29
+python-multipart>=0.0.9
+sqlalchemy>=2.0
+pydantic>=2.6
+pydantic-settings>=2.2
+# analysis scripts (audit: bootstrap, calibration, XAI statistics)
+scipy>=1.11
+scikit-learn>=1.4
+# tests
+pytest>=8.0
+httpx>=0.27

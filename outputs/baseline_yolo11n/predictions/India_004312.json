@@ -1,0 +1,37 @@
+{
+  "image": "outputs/samples/inputs/India_004312.jpg",
+  "image_size": {
+    "width": 720,
+    "height": 720
+  },
+  "num_detections": 0,
+  "detections": [],
+  "overall_severity": null,
+  "overall_priority": null,
+  "explanation_method": "eigencam",
+  "timings_ms": {
+    "detection": 14.6,
+    "severity_and_rules": 0.0,
+    "explanation": 78.7
+  },
+  "model": {
+    "weights": "/Users/rabii/Desktop/road_damage_detection_2026/models/yolo11n_rdd.pt",
+    "name": "yolo11n_rdd.pt",
+    "classes": [
+      "longitudinal_crack",
+      "transverse_crack",
+      "alligator_crack",
+      "pothole"
+    ],
+    "conf_threshold": 0.25,
+    "iou_threshold": 0.5,
+    "imgsz": 512,
+    "device": "mps",
+    "size_mb": 5.49
+  },
+  "outputs": {
+    "annotated": "/Users/rabii/Desktop/road_damage_detection_2026/outputs/predictions/India_004312_detection.jpg",
+    "explanation": "/Users/rabii/Desktop/road_damage_detection_2026/outputs/explanations/India_004312_explanation.jpg",
+    "per_detection": []
+  }
+}

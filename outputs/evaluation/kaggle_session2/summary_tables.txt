@@ -1,0 +1,71 @@
+B1 3-seed mean±sd (local MPS eval):
+test_ci mAP50 0.470±0.009 m50-95 0.185±0.005 P 0.603±0.006 R 0.405±0.010 F1 0.485±0.008 trAP 0.357±0.014
+test_japan mAP50 0.542±0.003 m50-95 0.249±0.002 P 0.634±0.015 R 0.485±0.023 F1 0.549±0.009 trAP 0.466±0.009
+test_us mAP50 0.447±0.010 m50-95 0.226±0.008 P 0.635±0.012 R 0.457±0.026 F1 0.531±0.014 trAP 0.504±0.002
+test_unseen_cm mAP50 0.215±0.015 m50-95 0.080±0.008 P 0.455±0.038 R 0.173±0.017 F1 0.251±0.022 trAP 0.239±0.012
+single models:
+local_deployed        test_ci         mAP50 0.417 m50-95 0.160 P 0.562 R 0.390 F1 0.460 trAP 0.279
+local_deployed        test_japan      mAP50 0.124 m50-95 0.040 P 0.220 R 0.136 F1 0.169 trAP 0.087
+local_deployed        test_us         mAP50 0.162 m50-95 0.058 P 0.415 R 0.291 F1 0.342 trAP 0.171
+local_deployed        test_unseen_cm  mAP50 0.033 m50-95 0.009 P 0.143 R 0.058 F1 0.082 trAP 0.050
+A4_full640_rfs_s0     test_ci         mAP50 0.419 m50-95 0.165 P 0.520 R 0.384 F1 0.441 trAP 0.255
+A4_full640_rfs_s0     test_japan      mAP50 0.111 m50-95 0.038 P 0.207 R 0.159 F1 0.180 trAP 0.068
+A4_full640_rfs_s0     test_us         mAP50 0.167 m50-95 0.063 P 0.412 R 0.296 F1 0.345 trAP 0.175
+A4_full640_rfs_s0     test_unseen_cm  mAP50 0.038 m50-95 0.010 P 0.216 R 0.072 F1 0.108 trAP 0.066
+A6_ci640_b1cfg_s0     test_ci         mAP50 0.408 m50-95 0.148 P 0.535 R 0.364 F1 0.433 trAP 0.280
+A6_ci640_b1cfg_s0     test_japan      mAP50 0.132 m50-95 0.047 P 0.250 R 0.139 F1 0.178 trAP 0.082
+A6_ci640_b1cfg_s0     test_us         mAP50 0.169 m50-95 0.061 P 0.417 R 0.259 F1 0.319 trAP 0.194
+A6_ci640_b1cfg_s0     test_unseen_cm  mAP50 0.023 m50-95 0.006 P 0.148 R 0.022 F1 0.038 trAP 0.032
+B1u_japan640_norfs_s0 test_ci         mAP50 0.444 m50-95 0.176 P 0.621 R 0.397 F1 0.485 trAP 0.319
+B1u_japan640_norfs_s0 test_japan      mAP50 0.539 m50-95 0.252 P 0.653 R 0.474 F1 0.550 trAP 0.431
+B1u_japan640_norfs_s0 test_us         mAP50 0.458 m50-95 0.232 P 0.654 R 0.455 F1 0.537 trAP 0.493
+B1u_japan640_norfs_s0 test_unseen_cm  mAP50 0.198 m50-95 0.075 P 0.450 R 0.130 F1 0.201 trAP 0.193
+conf:
+local_deployed        test_ci         TP 0.49/0.48 FP 0.38/0.35 TP>= [44.8, 25.8, 8.4, 1.6] prec>= [0.7809, 0.8081, 0.963, 1.0] ECE 0.1204
+local_deployed        test_japan      TP 0.44/0.41 FP 0.38/0.35 TP>= [32.0, 15.1, 3.4, 0.3] prec>= [0.3881, 0.4414, 0.3667, 0.2] ECE 0.172
+local_deployed        test_us         TP 0.46/0.45 FP 0.39/0.36 TP>= [36.4, 17.9, 6.4, 1.4] prec>= [0.6041, 0.696, 0.775, 0.875] ECE 0.0266
+local_deployed        test_unseen_cm  TP 0.41/0.39 FP 0.40/0.37 TP>= [20.9, 7.8, 1.9, 0.0] prec>= [0.1522, 0.1346, 0.0962, 0.0] ECE 0.2583
+A6_ci640_b1cfg_s0     test_ci         TP 0.48/0.47 FP 0.38/0.36 TP>= [40.8, 23.5, 11.4, 1.4] prec>= [0.7421, 0.8395, 0.8919, 1.0] ECE 0.1015
+A6_ci640_b1cfg_s0     test_japan      TP 0.44/0.42 FP 0.38/0.34 TP>= [35.5, 16.1, 3.9, 0.6] prec>= [0.468, 0.4862, 0.4815, 0.4] ECE 0.1427
+A6_ci640_b1cfg_s0     test_us         TP 0.44/0.41 FP 0.37/0.35 TP>= [30.6, 13.7, 3.2, 0.2] prec>= [0.6256, 0.7108, 0.7368, 1.0] ECE 0.0181
+A6_ci640_b1cfg_s0     test_unseen_cm  TP 0.40/0.37 FP 0.40/0.36 TP>= [20.0, 11.0, 0.0, 0.0] prec>= [0.1695, 0.1719, 0.0, 0.0] ECE 0.2494
+B1_japan640_rfs_s0    test_ci         TP 0.47/0.44 FP 0.37/0.35 TP>= [39.4, 20.6, 5.7, 1.0] prec>= [0.8493, 0.9286, 0.9, 1.0] ECE 0.1799
+B1_japan640_rfs_s0    test_japan      TP 0.51/0.50 FP 0.37/0.35 TP>= [49.8, 29.3, 15.6, 4.4] prec>= [0.8772, 0.9178, 0.9773, 1.0] ECE 0.1871
+B1_japan640_rfs_s0    test_us         TP 0.44/0.42 FP 0.37/0.34 TP>= [29.2, 12.4, 3.4, 0.6] prec>= [0.8164, 0.8725, 0.7742, 0.6667] ECE 0.2369
+B1_japan640_rfs_s0    test_unseen_cm  TP 0.41/0.39 FP 0.36/0.33 TP>= [24.9, 11.9, 2.8, 0.0] prec>= [0.6632, 0.72, 0.84, None] ECE 0.0762
+B1_japan640_rfs_s1    test_ci         TP 0.48/0.48 FP 0.38/0.35 TP>= [44.4, 25.0, 7.2, 1.9] prec>= [0.7889, 0.8696, 0.92, 1.0] ECE 0.1531
+B1_japan640_rfs_s1    test_japan      TP 0.52/0.51 FP 0.39/0.36 TP>= [52.6, 34.7, 17.6, 3.8] prec>= [0.8448, 0.9152, 0.9726, 1.0] ECE 0.1477
+B1_japan640_rfs_s1    test_us         TP 0.48/0.47 FP 0.39/0.36 TP>= [42.8, 22.7, 7.9, 1.4] prec>= [0.794, 0.8667, 0.8514, 0.8462] ECE 0.1821
+B1_japan640_rfs_s1    test_unseen_cm  TP 0.41/0.38 FP 0.37/0.34 TP>= [22.5, 9.9, 1.9, 0.0] prec>= [0.6413, 0.7876, 0.9444, None] ECE 0.0986
+B1_japan640_rfs_s2    test_ci         TP 0.45/0.43 FP 0.37/0.33 TP>= [34.4, 17.5, 6.0, 0.9] prec>= [0.7972, 0.8788, 0.9524, 0.75] ECE 0.185
+B1_japan640_rfs_s2    test_japan      TP 0.51/0.48 FP 0.38/0.35 TP>= [46.9, 31.8, 17.3, 4.1] prec>= [0.8472, 0.9288, 0.9612, 0.9592] ECE 0.1764
+B1_japan640_rfs_s2    test_us         TP 0.46/0.45 FP 0.38/0.35 TP>= [37.3, 14.5, 3.8, 0.8] prec>= [0.809, 0.8358, 0.7838, 0.8571] ECE 0.199
+B1_japan640_rfs_s2    test_unseen_cm  TP 0.41/0.38 FP 0.37/0.35 TP>= [22.3, 9.7, 2.4, 0.1] prec>= [0.5705, 0.6491, 0.75, 1.0] ECE 0.0415
+B1u_japan640_norfs_s0 test_ci         TP 0.46/0.43 FP 0.38/0.34 TP>= [34.8, 19.6, 8.9, 1.6] prec>= [0.7857, 0.8493, 0.9032, 1.0] ECE 0.1948
+B1u_japan640_norfs_s0 test_japan      TP 0.51/0.50 FP 0.38/0.35 TP>= [50.0, 34.0, 17.6, 4.7] prec>= [0.8626, 0.932, 0.9614, 1.0] ECE 0.1878
+B1u_japan640_norfs_s0 test_us         TP 0.45/0.43 FP 0.38/0.35 TP>= [34.7, 16.6, 6.0, 0.8] prec>= [0.8276, 0.84, 0.8846, 0.75] ECE 0.2283
+B1u_japan640_norfs_s0 test_unseen_cm  TP 0.41/0.38 FP 0.38/0.35 TP>= [22.9, 10.6, 6.1, 0.8] prec>= [0.5872, 0.6214, 0.881, 0.8333] ECE 0.0842
+per-class conf B1 s1 test_ci / test_japan:
+  test_ci all TP 320 0.4776 FP 217 0.3514 TP>=.5 44.4 ECE 0.1531
+  test_ci longitudinal_crack TP 107 0.4479 FP 77 0.3292 TP>=.5 35.5 ECE 0.1667
+  test_ci transverse_crack TP 23 0.4123 FP 20 0.3392 TP>=.5 30.4 ECE 0.2205
+  test_ci alligator_crack TP 94 0.543 FP 50 0.4249 TP>=.5 60.6 ECE 0.1811
+  test_ci pothole TP 96 0.4813 FP 70 0.3461 TP>=.5 41.7 ECE 0.1476
+  test_japan all TP 1212 0.5115 FP 751 0.3594 TP>=.5 52.6 ECE 0.1477
+  test_japan longitudinal_crack TP 244 0.482 FP 199 0.3677 TP>=.5 45.9 ECE 0.113
+  test_japan transverse_crack TP 262 0.421 FP 220 0.3376 TP>=.5 26.7 ECE 0.1474
+  test_japan alligator_crack TP 543 0.6041 FP 237 0.3793 TP>=.5 65.7 ECE 0.1686
+  test_japan pothole TP 163 0.5419 FP 95 0.3866 TP>=.5 60.1 ECE 0.1447
+bootstrap:
+test_ci B1_japan640_rfs_s0 - local_deployed mAP50:+0.061[+0.028,+0.091] mAP50_95:+0.029[+0.014,+0.043] F1:+0.019[-0.005,+0.045] transverse_AP50:+0.092[-0.002,+0.176]
+test_ci B1_japan640_rfs_s0 - A6_ci640_b1cfg_s0 mAP50:+0.069[+0.041,+0.096] mAP50_95:+0.041[+0.027,+0.055] F1:+0.047[+0.017,+0.075] transverse_AP50:+0.092[+0.027,+0.158]
+test_ci B1_japan640_rfs_s0 - B1u_japan640_norfs_s0 mAP50:+0.034[+0.007,+0.057] mAP50_95:+0.013[+0.002,+0.025] F1:-0.005[-0.029,+0.019] transverse_AP50:+0.053[-0.016,+0.124]
+test_japan B1_japan640_rfs_s0 - local_deployed mAP50:+0.417[+0.392,+0.440] mAP50_95:+0.207[+0.193,+0.222] F1:+0.372[+0.349,+0.395] transverse_AP50:+0.374[+0.330,+0.417]
+test_japan B1_japan640_rfs_s0 - A6_ci640_b1cfg_s0 mAP50:+0.409[+0.385,+0.429] mAP50_95:+0.201[+0.187,+0.214] F1:+0.362[+0.339,+0.385] transverse_AP50:+0.379[+0.338,+0.418]
+test_japan B1_japan640_rfs_s0 - B1u_japan640_norfs_s0 mAP50:+0.001[-0.012,+0.015] mAP50_95:-0.004[-0.013,+0.004] F1:-0.009[-0.024,+0.005] transverse_AP50:+0.030[-0.003,+0.063]
+test_us B1_japan640_rfs_s0 - local_deployed mAP50:+0.273[+0.237,+0.342] mAP50_95:+0.160[+0.141,+0.196] F1:+0.173[+0.151,+0.197] transverse_AP50:+0.334[+0.293,+0.372]
+test_us B1_japan640_rfs_s0 - A6_ci640_b1cfg_s0 mAP50:+0.265[+0.227,+0.353] mAP50_95:+0.157[+0.137,+0.201] F1:+0.196[+0.164,+0.230] transverse_AP50:+0.311[+0.267,+0.348]
+test_us B1_japan640_rfs_s0 - B1u_japan640_norfs_s0 mAP50:-0.023[-0.057,+0.019] mAP50_95:-0.014[-0.036,+0.012] F1:-0.021[-0.040,-0.003] transverse_AP50:+0.013[-0.015,+0.040]
+test_unseen_cm B1_japan640_rfs_s0 - local_deployed mAP50:+0.186[+0.174,+0.200] mAP50_95:+0.078[+0.070,+0.086] F1:+0.159[+0.143,+0.175] transverse_AP50:+0.181[+0.161,+0.201]
+test_unseen_cm B1_japan640_rfs_s0 - A6_ci640_b1cfg_s0 mAP50:+0.196[+0.183,+0.210] mAP50_95:+0.081[+0.073,+0.088] F1:+0.204[+0.188,+0.221] transverse_AP50:+0.198[+0.176,+0.222]
+test_unseen_cm B1_japan640_rfs_s0 - B1u_japan640_norfs_s0 mAP50:+0.022[+0.012,+0.032] mAP50_95:+0.011[+0.007,+0.017] F1:+0.040[+0.029,+0.053] transverse_AP50:+0.037[+0.020,+0.051]

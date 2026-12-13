@@ -1,0 +1,119 @@
+{
+  "run": "yolo11s_rdd",
+  "weights": "/Users/rabii/Desktop/road_damage_detection_2026/models/yolo11s_rdd.pt",
+  "split": "test",
+  "n_images": 452,
+  "overall": {
+    "precision": 0.3369,
+    "recall": 0.404,
+    "mAP50": 0.3275,
+    "mAP50_95": 0.1196
+  },
+  "per_class": [
+    {
+      "class": "longitudinal_crack",
+      "precision": 0.3599,
+      "recall": 0.4419,
+      "mAP50": 0.354,
+      "mAP50_95": 0.1417,
+      "instances": 267
+    },
+    {
+      "class": "transverse_crack",
+      "precision": 0.2505,
+      "recall": 0.2603,
+      "mAP50": 0.1628,
+      "mAP50_95": 0.041,
+      "instances": 73
+    },
+    {
+      "class": "alligator_crack",
+      "precision": 0.3775,
+      "recall": 0.5402,
+      "mAP50": 0.4478,
+      "mAP50_95": 0.1822,
+      "instances": 174
+    },
+    {
+      "class": "pothole",
+      "precision": 0.3598,
+      "recall": 0.3737,
+      "mAP50": 0.3452,
+      "mAP50_95": 0.1133,
+      "instances": 281
+    }
+  ],
+  "operating_point": {
+    "conf_threshold": 0.25,
+    "iou_match": 0.5,
+    "rows": [
+      {
+        "class": "longitudinal_crack",
+        "tp": 68,
+        "fp": 44,
+        "fn": 199,
+        "precision": 0.6071,
+        "recall": 0.2547,
+        "f1": 0.3588
+      },
+      {
+        "class": "transverse_crack",
+        "tp": 3,
+        "fp": 9,
+        "fn": 70,
+        "precision": 0.25,
+        "recall": 0.0411,
+        "f1": 0.0706
+      },
+      {
+        "class": "alligator_crack",
+        "tp": 69,
+        "fp": 64,
+        "fn": 105,
+        "precision": 0.5188,
+        "recall": 0.3966,
+        "f1": 0.4495
+      },
+      {
+        "class": "pothole",
+        "tp": 60,
+        "fp": 24,
+        "fn": 221,
+        "precision": 0.7143,
+        "recall": 0.2135,
+        "f1": 0.3288
+      },
+      {
+        "class": "all",
+        "tp": 200,
+        "fp": 141,
+        "fn": 595,
+        "precision": 0.5865,
+        "recall": 0.2516,
+        "f1": 0.3521
+      }
+    ]
+  },
+  "latency": {
+    "device": "mps",
+    "mps": {
+      "mean_ms": 22.29,
+      "median_ms": 22.16,
+      "p95_ms": 23.1,
+      "fps": 44.9,
+      "n_images": 50
+    },
+    "cpu": {
+      "mean_ms": 80.35,
+      "median_ms": 80.21,
+      "p95_ms": 82.28,
+      "fps": 12.4,
+      "n_images": 30
+    },
+    "note": "end-to-end model.predict() incl. pre/post-processing, batch size 1"
+  },
+  "model": {
+    "size_mb": 19.16,
+    "parameters_m": 9.43
+  }
+}

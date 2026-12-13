@@ -1,0 +1,224 @@
+{
+ "run": "B1_japan640_rfs_s2",
+ "exp": "B1_japan640_rfs",
+ "seed": 2,
+ "recipe": {
+  "model": "yolo11n.pt",
+  "train": "japan_train_rfs",
+  "val": "val_ci_japan",
+  "imgsz": 640,
+  "epochs": 80,
+  "batch": 16,
+  "patience": 20,
+  "question": "does Japanese data improve Czech/India and Japan?",
+  "optimizer": "auto",
+  "cos_lr": true,
+  "close_mosaic": 5
+ },
+ "status": "complete",
+ "message": "",
+ "cache": "False",
+ "workers": 2,
+ "device": "1",
+ "env": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92700,
+  "ultralytics": "8.4.231",
+  "numpy": "2.1.3",
+  "opencv": "4.14.0",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "sessions": [
+  {
+   "started": 1796915923.9528308,
+   "ended": 1796929565.5876794,
+   "epochs_this_session": 69,
+   "mean_epoch_s": 199.8,
+   "status": "complete"
+  }
+ ],
+ "epochs_completed": 68,
+ "best_epoch_by_fitness": 48,
+ "train_time_h": 3.79,
+ "test": {
+  "test_ci": {
+   "weights": "/kaggle/working/runs/B1_japan640_rfs_s2/weights/best.pt",
+   "list": "test_ci",
+   "n_images": 452,
+   "imgsz": 640,
+   "overall": {
+    "precision": 0.5073,
+    "recall": 0.47,
+    "mAP50": 0.46,
+    "mAP50_95": 0.1803
+   },
+   "per_class": {
+    "longitudinal_crack": {
+     "precision": 0.5374,
+     "recall": 0.4719,
+     "mAP50": 0.4794,
+     "mAP50_95": 0.1961,
+     "instances": 267
+    },
+    "transverse_crack": {
+     "precision": 0.4229,
+     "recall": 0.3425,
+     "mAP50": 0.3402,
+     "mAP50_95": 0.1214,
+     "instances": 73
+    },
+    "alligator_crack": {
+     "precision": 0.5776,
+     "recall": 0.6322,
+     "mAP50": 0.5784,
+     "mAP50_95": 0.2408,
+     "instances": 174
+    },
+    "pothole": {
+     "precision": 0.4914,
+     "recall": 0.4333,
+     "mAP50": 0.4418,
+     "mAP50_95": 0.1628,
+     "instances": 281
+    }
+   },
+   "operating_point": {
+    "conf": 0.25,
+    "nms_iou": 0.5,
+    "iou_match": 0.5,
+    "longitudinal_crack": {
+     "tp": 105,
+     "fp": 73,
+     "fn": 162,
+     "precision": 0.5899,
+     "recall": 0.3933,
+     "f1": 0.4719
+    },
+    "transverse_crack": {
+     "tp": 23,
+     "fp": 18,
+     "fn": 50,
+     "precision": 0.561,
+     "recall": 0.3151,
+     "f1": 0.4035
+    },
+    "alligator_crack": {
+     "tp": 95,
+     "fp": 55,
+     "fn": 79,
+     "precision": 0.6333,
+     "recall": 0.546,
+     "f1": 0.5864
+    },
+    "pothole": {
+     "tp": 109,
+     "fp": 73,
+     "fn": 172,
+     "precision": 0.5989,
+     "recall": 0.3879,
+     "f1": 0.4708
+    },
+    "all": {
+     "tp": 332,
+     "fp": 219,
+     "fn": 463,
+     "precision": 0.6025,
+     "recall": 0.4176,
+     "f1": 0.4933
+    }
+   }
+  },
+  "test_japan": {
+   "weights": "/kaggle/working/runs/B1_japan640_rfs_s2/weights/best.pt",
+   "list": "test_japan",
+   "n_images": 1271,
+   "imgsz": 640,
+   "overall": {
+    "precision": 0.5661,
+    "recall": 0.5116,
+    "mAP50": 0.5371,
+    "mAP50_95": 0.249
+   },
+   "per_class": {
+    "longitudinal_crack": {
+     "precision": 0.5507,
+     "recall": 0.4718,
+     "mAP50": 0.4889,
+     "mAP50_95": 0.2226,
+     "instances": 585
+    },
+    "transverse_crack": {
+     "precision": 0.5195,
+     "recall": 0.4404,
+     "mAP50": 0.4571,
+     "mAP50_95": 0.1701,
+     "instances": 577
+    },
+    "alligator_crack": {
+     "precision": 0.6675,
+     "recall": 0.6415,
+     "mAP50": 0.6884,
+     "mAP50_95": 0.3619,
+     "instances": 873
+    },
+    "pothole": {
+     "precision": 0.5267,
+     "recall": 0.4928,
+     "mAP50": 0.5138,
+     "mAP50_95": 0.2414,
+     "instances": 347
+    }
+   },
+   "operating_point": {
+    "conf": 0.25,
+    "nms_iou": 0.5,
+    "iou_match": 0.5,
+    "longitudinal_crack": {
+     "tp": 241,
+     "fp": 157,
+     "fn": 344,
+     "precision": 0.6055,
+     "recall": 0.412,
+     "f1": 0.4903
+    },
+    "transverse_crack": {
+     "tp": 217,
+     "fp": 167,
+     "fn": 360,
+     "precision": 0.5651,
+     "recall": 0.3761,
+     "f1": 0.4516
+    },
+    "alligator_crack": {
+     "tp": 524,
+     "fp": 210,
+     "fn": 349,
+     "precision": 0.7139,
+     "recall": 0.6002,
+     "f1": 0.6521
+    },
+    "pothole": {
+     "tp": 160,
+     "fp": 110,
+     "fn": 187,
+     "precision": 0.5926,
+     "recall": 0.4611,
+     "f1": 0.5186
+    },
+    "all": {
+     "tp": 1142,
+     "fp": 644,
+     "fn": 1240,
+     "precision": 0.6394,
+     "recall": 0.4794,
+     "f1": 0.548
+    }
+   }
+  }
+ }
+}

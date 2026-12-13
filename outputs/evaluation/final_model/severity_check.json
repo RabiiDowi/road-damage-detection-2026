@@ -1,0 +1,165 @@
+{
+ "images": 2448,
+ "detections": 4489,
+ "fallback_recommendations": 0,
+ "cluster_escalations": 1267,
+ "verification_threshold_calibrated": 0.5,
+ "flag": {
+  "flagged": {
+   "n": 1278,
+   "share": 0.285,
+   "observed_precision": 0.405
+  },
+  "unflagged": {
+   "n": 3211,
+   "share": 0.715,
+   "observed_precision": 0.722
+  }
+ },
+ "severity_distribution": {
+  "pothole": {
+   "Low": 169,
+   "Medium": 243,
+   "High": 101
+  },
+  "transverse_crack": {
+   "Medium": 425,
+   "High": 351,
+   "Low": 265
+  },
+  "longitudinal_crack": {
+   "Medium": 648,
+   "Low": 399,
+   "High": 848
+  },
+  "alligator_crack": {
+   "Low": 330,
+   "Medium": 361,
+   "High": 349
+  }
+ },
+ "priority_distribution": {
+  "pothole": {
+   "routine": 169,
+   "planned": 243,
+   "urgent": 101
+  },
+  "transverse_crack": {
+   "planned": 425,
+   "urgent": 351,
+   "routine": 265
+  },
+  "longitudinal_crack": {
+   "planned": 648,
+   "routine": 399,
+   "urgent": 848
+  },
+  "alligator_crack": {
+   "planned": 691,
+   "urgent": 349
+  }
+ },
+ "severity_agreement_pred_vs_gt_box": {
+  "pothole": {
+   "n_tp": 297,
+   "exact": 0.909,
+   "within_one_level": 1.0,
+   "pred_higher": 0.057,
+   "pred_lower": 0.034,
+   "confusion_rows_gt_cols_pred_LMH": [
+    [
+     176,
+     15,
+     0
+    ],
+    [
+     9,
+     66,
+     2
+    ],
+    [
+     0,
+     1,
+     28
+    ]
+   ]
+  },
+  "longitudinal_crack": {
+   "n_tp": 1189,
+   "exact": 0.897,
+   "within_one_level": 1.0,
+   "pred_higher": 0.065,
+   "pred_lower": 0.039,
+   "confusion_rows_gt_cols_pred_LMH": [
+    [
+     394,
+     39,
+     0
+    ],
+    [
+     23,
+     256,
+     38
+    ],
+    [
+     0,
+     23,
+     416
+    ]
+   ]
+  },
+  "transverse_crack": {
+   "n_tp": 624,
+   "exact": 0.878,
+   "within_one_level": 1.0,
+   "pred_higher": 0.077,
+   "pred_lower": 0.045,
+   "confusion_rows_gt_cols_pred_LMH": [
+    [
+     272,
+     31,
+     0
+    ],
+    [
+     18,
+     152,
+     17
+    ],
+    [
+     0,
+     10,
+     124
+    ]
+   ]
+  },
+  "alligator_crack": {
+   "n_tp": 724,
+   "exact": 0.843,
+   "within_one_level": 1.0,
+   "pred_higher": 0.094,
+   "pred_lower": 0.064,
+   "confusion_rows_gt_cols_pred_LMH": [
+    [
+     228,
+     28,
+     0
+    ],
+    [
+     22,
+     186,
+     40
+    ],
+    [
+     0,
+     24,
+     196
+    ]
+   ]
+  },
+  "overall": {
+   "n_tp": 2834,
+   "exact": 0.88,
+   "within_one_level": 1.0
+  }
+ }
+}

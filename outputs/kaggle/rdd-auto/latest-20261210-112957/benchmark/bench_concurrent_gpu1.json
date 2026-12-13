@@ -1,0 +1,40 @@
+{
+ "tag": "concurrent",
+ "device": "1",
+ "workers": 2,
+ "env": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92700,
+  "ultralytics": "8.4.231",
+  "numpy": "2.1.3",
+  "opencv": "4.14.0",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "cpu_count": 4,
+ "ram_gb": 33.7,
+ "results": [
+  {
+   "config": "n640_b8",
+   "weights": "yolo11n.pt",
+   "imgsz": 640,
+   "batch": 8,
+   "cache": false,
+   "train_images": 4093,
+   "train_epoch_s": 68.1,
+   "train_img_per_s": 60.1,
+   "val_s_450img": 5.6,
+   "wall_incl_setup_s": 91.6,
+   "peak_gpu_mem_reserved_gb": 1.67,
+   "note": "single epoch incl. warm-up; first-epoch throughput is a slight underestimate"
+  },
+  {
+   "config": "n640_b16",
+   "error": "TypeError(\"ERROR \u274c\ufe0f /kaggle/working/bench_runs/n640_b16/weights/best.pt is not a loadable checkpoint \u2014 the file is empty, truncated or corrupted (EOFError: Ran out of input).\\nRecommended fixes are to re-download or re-export the file, or to run a command with an official Ultralytics model, i.e. 'yolo predict model=yolo26n.pt'\")"
+  }
+ ]
+}

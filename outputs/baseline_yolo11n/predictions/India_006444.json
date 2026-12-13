@@ -1,0 +1,123 @@
+{
+  "image": "outputs/samples/final_check/India_006444.jpg",
+  "image_size": {
+    "width": 720,
+    "height": 720
+  },
+  "num_detections": 2,
+  "detections": [
+    {
+      "index": 1,
+      "class_id": 2,
+      "class_name": "alligator_crack",
+      "confidence": 0.2522,
+      "bbox": [
+        393.4,
+        465.1,
+        537.2,
+        643.2
+      ],
+      "severity": "Low",
+      "severity_details": {
+        "level": "Low",
+        "metric": "area_ratio",
+        "metric_value": 0.08234,
+        "thresholds": [
+          0.14,
+          0.32
+        ],
+        "base_level": "Low",
+        "escalated_by_cluster": false,
+        "neighbours": 1,
+        "needs_verification": true,
+        "explanation": "area_ratio = 0.082 (share of road area); thresholds Low < 0.14 <= Medium < 0.32 <= High -> Low; confidence below 0.40, manual verification advised"
+      },
+      "recommendation": {
+        "label": "Suggested maintenance action",
+        "action": "Seal and monitor; fatigue cracking tends to progress.",
+        "priority": "planned",
+        "rule_group": "alligator_crack",
+        "disclaimer": "Automated suggestion from an image-based prototype. Not a professional engineering diagnosis; confirm with an on-site inspection."
+      },
+      "area_ratio": 0.0494,
+      "explanation": {
+        "method": "gradcam",
+        "matched_iou": 1.0,
+        "matched_score": 0.252,
+        "energy_in_box": 0.953
+      }
+    },
+    {
+      "index": 2,
+      "class_id": 2,
+      "class_name": "alligator_crack",
+      "confidence": 0.2513,
+      "bbox": [
+        110.7,
+        489.5,
+        542.9,
+        658.7
+      ],
+      "severity": "Medium",
+      "severity_details": {
+        "level": "Medium",
+        "metric": "area_ratio",
+        "metric_value": 0.23511,
+        "thresholds": [
+          0.14,
+          0.32
+        ],
+        "base_level": "Medium",
+        "escalated_by_cluster": false,
+        "neighbours": 1,
+        "needs_verification": true,
+        "explanation": "area_ratio = 0.235 (share of road area); thresholds Low < 0.14 <= Medium < 0.32 <= High -> Medium; confidence below 0.40, manual verification advised"
+      },
+      "recommendation": {
+        "label": "Suggested maintenance action",
+        "action": "Partial-depth patching and inspection of drainage / base condition.",
+        "priority": "planned",
+        "rule_group": "alligator_crack",
+        "disclaimer": "Automated suggestion from an image-based prototype. Not a professional engineering diagnosis; confirm with an on-site inspection."
+      },
+      "area_ratio": 0.14107,
+      "explanation": {
+        "method": "gradcam",
+        "matched_iou": 0.999,
+        "matched_score": 0.251,
+        "energy_in_box": 0.916
+      }
+    }
+  ],
+  "overall_severity": "Medium",
+  "overall_priority": "planned",
+  "explanation_method": "gradcam",
+  "timings_ms": {
+    "detection": 16.1,
+    "severity_and_rules": 0.04,
+    "explanation": 144.2
+  },
+  "model": {
+    "weights": "/Users/rabii/Desktop/road_damage_detection_2026/models/yolo11n_rdd.pt",
+    "name": "yolo11n_rdd.pt",
+    "classes": [
+      "longitudinal_crack",
+      "transverse_crack",
+      "alligator_crack",
+      "pothole"
+    ],
+    "conf_threshold": 0.25,
+    "iou_threshold": 0.5,
+    "imgsz": 512,
+    "device": "mps",
+    "size_mb": 5.49
+  },
+  "outputs": {
+    "annotated": "/Users/rabii/Desktop/road_damage_detection_2026/outputs/predictions/India_006444_detection.jpg",
+    "explanation": "/Users/rabii/Desktop/road_damage_detection_2026/outputs/explanations/India_006444_explanation.jpg",
+    "per_detection": [
+      "/Users/rabii/Desktop/road_damage_detection_2026/outputs/explanations/per_detection/India_006444_det1.jpg",
+      "/Users/rabii/Desktop/road_damage_detection_2026/outputs/explanations/per_detection/India_006444_det2.jpg"
+    ]
+  }
+}

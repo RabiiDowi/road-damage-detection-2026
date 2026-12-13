@@ -1,0 +1,6 @@
+class,tp,fp,fn,precision,recall,f1
+longitudinal_crack,68,44,199,0.6071,0.2547,0.3588
+transverse_crack,3,9,70,0.25,0.0411,0.0706
+alligator_crack,69,64,105,0.5188,0.3966,0.4495
+pothole,60,24,221,0.7143,0.2135,0.3288
+all,200,141,595,0.5865,0.2516,0.3521

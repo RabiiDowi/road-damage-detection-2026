@@ -1,0 +1,528 @@
+{
+ "baseline (yolo11n_rdd, 512)": {
+  "test_ci": {
+   "weights": "/Users/rabii/Desktop/road_damage_detection_2026/models/yolo11n_rdd.pt",
+   "list": "test_ci",
+   "n_images": 452,
+   "imgsz": 512,
+   "overall": {
+    "precision": 0.4033,
+    "recall": 0.3767,
+    "mAP50": 0.343,
+    "mAP50_95": 0.133
+   },
+   "per_class": {
+    "longitudinal_crack": {
+     "precision": 0.4731,
+     "recall": 0.3783,
+     "mAP50": 0.3892,
+     "mAP50_95": 0.1494,
+     "instances": 267
+    },
+    "transverse_crack": {
+     "precision": 0.3622,
+     "recall": 0.2466,
+     "mAP50": 0.1774,
+     "mAP50_95": 0.0614,
+     "instances": 73
+    },
+    "alligator_crack": {
+     "precision": 0.4,
+     "recall": 0.5402,
+     "mAP50": 0.4931,
+     "mAP50_95": 0.2004,
+     "instances": 174
+    },
+    "pothole": {
+     "precision": 0.3779,
+     "recall": 0.3416,
+     "mAP50": 0.3122,
+     "mAP50_95": 0.1206,
+     "instances": 281
+    }
+   },
+   "operating_point": {
+    "conf": 0.25,
+    "nms_iou": 0.5,
+    "iou_match": 0.5,
+    "longitudinal_crack": {
+     "tp": 71,
+     "fp": 38,
+     "fn": 196,
+     "precision": 0.6514,
+     "recall": 0.2659,
+     "f1": 0.3777
+    },
+    "transverse_crack": {
+     "tp": 2,
+     "fp": 5,
+     "fn": 71,
+     "precision": 0.2857,
+     "recall": 0.0274,
+     "f1": 0.05
+    },
+    "alligator_crack": {
+     "tp": 79,
+     "fp": 76,
+     "fn": 95,
+     "precision": 0.5097,
+     "recall": 0.454,
+     "f1": 0.4802
+    },
+    "pothole": {
+     "tp": 61,
+     "fp": 49,
+     "fn": 220,
+     "precision": 0.5545,
+     "recall": 0.2171,
+     "f1": 0.312
+    },
+    "all": {
+     "tp": 213,
+     "fp": 168,
+     "fn": 582,
+     "precision": 0.5591,
+     "recall": 0.2679,
+     "f1": 0.3622
+    }
+   }
+  },
+  "test_japan": {
+   "weights": "/Users/rabii/Desktop/road_damage_detection_2026/models/yolo11n_rdd.pt",
+   "list": "test_japan",
+   "n_images": 1271,
+   "imgsz": 512,
+   "overall": {
+    "precision": 0.2208,
+    "recall": 0.2173,
+    "mAP50": 0.1482,
+    "mAP50_95": 0.0509
+   },
+   "per_class": {
+    "longitudinal_crack": {
+     "precision": 0.1605,
+     "recall": 0.3897,
+     "mAP50": 0.1908,
+     "mAP50_95": 0.0583,
+     "instances": 585
+    },
+    "transverse_crack": {
+     "precision": 0.1649,
+     "recall": 0.0971,
+     "mAP50": 0.0554,
+     "mAP50_95": 0.0142,
+     "instances": 577
+    },
+    "alligator_crack": {
+     "precision": 0.4163,
+     "recall": 0.2497,
+     "mAP50": 0.2731,
+     "mAP50_95": 0.103,
+     "instances": 873
+    },
+    "pothole": {
+     "precision": 0.1416,
+     "recall": 0.1326,
+     "mAP50": 0.0735,
+     "mAP50_95": 0.0283,
+     "instances": 347
+    }
+   },
+   "operating_point": {
+    "conf": 0.25,
+    "nms_iou": 0.5,
+    "iou_match": 0.5,
+    "longitudinal_crack": {
+     "tp": 110,
+     "fp": 197,
+     "fn": 475,
+     "precision": 0.3583,
+     "recall": 0.188,
+     "f1": 0.2466
+    },
+    "transverse_crack": {
+     "tp": 5,
+     "fp": 20,
+     "fn": 572,
+     "precision": 0.2,
+     "recall": 0.0087,
+     "f1": 0.0166
+    },
+    "alligator_crack": {
+     "tp": 105,
+     "fp": 63,
+     "fn": 768,
+     "precision": 0.625,
+     "recall": 0.1203,
+     "f1": 0.2017
+    },
+    "pothole": {
+     "tp": 28,
+     "fp": 50,
+     "fn": 319,
+     "precision": 0.359,
+     "recall": 0.0807,
+     "f1": 0.1318
+    },
+    "all": {
+     "tp": 248,
+     "fp": 330,
+     "fn": 2134,
+     "precision": 0.4291,
+     "recall": 0.1041,
+     "f1": 0.1676
+    }
+   }
+  },
+  "val_japan": {
+   "weights": "/Users/rabii/Desktop/road_damage_detection_2026/models/yolo11n_rdd.pt",
+   "list": "val_japan",
+   "n_images": 1364,
+   "imgsz": 512,
+   "overall": {
+    "precision": 0.2809,
+    "recall": 0.1963,
+    "mAP50": 0.153,
+    "mAP50_95": 0.056
+   },
+   "per_class": {
+    "longitudinal_crack": {
+     "precision": 0.1804,
+     "recall": 0.3397,
+     "mAP50": 0.1779,
+     "mAP50_95": 0.0655,
+     "instances": 577
+    },
+    "transverse_crack": {
+     "precision": 0.2286,
+     "recall": 0.0732,
+     "mAP50": 0.075,
+     "mAP50_95": 0.0212,
+     "instances": 642
+    },
+    "alligator_crack": {
+     "precision": 0.5291,
+     "recall": 0.2367,
+     "mAP50": 0.2871,
+     "mAP50_95": 0.1127,
+     "instances": 959
+    },
+    "pothole": {
+     "precision": 0.1857,
+     "recall": 0.1356,
+     "mAP50": 0.0718,
+     "mAP50_95": 0.0245,
+     "instances": 354
+    }
+   },
+   "operating_point": {
+    "conf": 0.25,
+    "nms_iou": 0.5,
+    "iou_match": 0.5,
+    "longitudinal_crack": {
+     "tp": 111,
+     "fp": 227,
+     "fn": 466,
+     "precision": 0.3284,
+     "recall": 0.1924,
+     "f1": 0.2426
+    },
+    "transverse_crack": {
+     "tp": 6,
+     "fp": 18,
+     "fn": 636,
+     "precision": 0.25,
+     "recall": 0.0093,
+     "f1": 0.018
+    },
+    "alligator_crack": {
+     "tp": 120,
+     "fp": 54,
+     "fn": 839,
+     "precision": 0.6897,
+     "recall": 0.1251,
+     "f1": 0.2118
+    },
+    "pothole": {
+     "tp": 27,
+     "fp": 57,
+     "fn": 327,
+     "precision": 0.3214,
+     "recall": 0.0763,
+     "f1": 0.1233
+    },
+    "all": {
+     "tp": 264,
+     "fp": 356,
+     "fn": 2268,
+     "precision": 0.4258,
+     "recall": 0.1043,
+     "f1": 0.1675
+    }
+   }
+  }
+ },
+ "deployed (yolo11n_rdd_full640, 640)": {
+  "test_ci": {
+   "weights": "/Users/rabii/Desktop/road_damage_detection_2026/models/yolo11n_rdd_full640.pt",
+   "list": "test_ci",
+   "n_images": 452,
+   "imgsz": 640,
+   "overall": {
+    "precision": 0.502,
+    "recall": 0.4145,
+    "mAP50": 0.4167,
+    "mAP50_95": 0.1598
+   },
+   "per_class": {
+    "longitudinal_crack": {
+     "precision": 0.5384,
+     "recall": 0.4457,
+     "mAP50": 0.4501,
+     "mAP50_95": 0.1659,
+     "instances": 267
+    },
+    "transverse_crack": {
+     "precision": 0.3813,
+     "recall": 0.3151,
+     "mAP50": 0.2792,
+     "mAP50_95": 0.0943,
+     "instances": 73
+    },
+    "alligator_crack": {
+     "precision": 0.5228,
+     "recall": 0.5172,
+     "mAP50": 0.5225,
+     "mAP50_95": 0.2213,
+     "instances": 174
+    },
+    "pothole": {
+     "precision": 0.5657,
+     "recall": 0.3801,
+     "mAP50": 0.4149,
+     "mAP50_95": 0.1577,
+     "instances": 281
+    }
+   },
+   "operating_point": {
+    "conf": 0.25,
+    "nms_iou": 0.5,
+    "iou_match": 0.5,
+    "longitudinal_crack": {
+     "tp": 103,
+     "fp": 77,
+     "fn": 164,
+     "precision": 0.5722,
+     "recall": 0.3858,
+     "f1": 0.4609
+    },
+    "transverse_crack": {
+     "tp": 25,
+     "fp": 22,
+     "fn": 48,
+     "precision": 0.5319,
+     "recall": 0.3425,
+     "f1": 0.4167
+    },
+    "alligator_crack": {
+     "tp": 88,
+     "fp": 73,
+     "fn": 86,
+     "precision": 0.5466,
+     "recall": 0.5057,
+     "f1": 0.5254
+    },
+    "pothole": {
+     "tp": 94,
+     "fp": 70,
+     "fn": 187,
+     "precision": 0.5732,
+     "recall": 0.3345,
+     "f1": 0.4225
+    },
+    "all": {
+     "tp": 310,
+     "fp": 242,
+     "fn": 485,
+     "precision": 0.5616,
+     "recall": 0.3899,
+     "f1": 0.4603
+    }
+   }
+  },
+  "test_japan": {
+   "weights": "/Users/rabii/Desktop/road_damage_detection_2026/models/yolo11n_rdd_full640.pt",
+   "list": "test_japan",
+   "n_images": 1271,
+   "imgsz": 640,
+   "overall": {
+    "precision": 0.2145,
+    "recall": 0.2266,
+    "mAP50": 0.1238,
+    "mAP50_95": 0.0403
+   },
+   "per_class": {
+    "longitudinal_crack": {
+     "precision": 0.1264,
+     "recall": 0.4051,
+     "mAP50": 0.1582,
+     "mAP50_95": 0.0526,
+     "instances": 585
+    },
+    "transverse_crack": {
+     "precision": 0.1613,
+     "recall": 0.2097,
+     "mAP50": 0.0872,
+     "mAP50_95": 0.0252,
+     "instances": 577
+    },
+    "alligator_crack": {
+     "precision": 0.4402,
+     "recall": 0.1329,
+     "mAP50": 0.1939,
+     "mAP50_95": 0.0656,
+     "instances": 873
+    },
+    "pothole": {
+     "precision": 0.1302,
+     "recall": 0.1585,
+     "mAP50": 0.0558,
+     "mAP50_95": 0.0179,
+     "instances": 347
+    }
+   },
+   "operating_point": {
+    "conf": 0.25,
+    "nms_iou": 0.5,
+    "iou_match": 0.5,
+    "longitudinal_crack": {
+     "tp": 182,
+     "fp": 749,
+     "fn": 403,
+     "precision": 0.1955,
+     "recall": 0.3111,
+     "f1": 0.2401
+    },
+    "transverse_crack": {
+     "tp": 64,
+     "fp": 232,
+     "fn": 513,
+     "precision": 0.2162,
+     "recall": 0.1109,
+     "f1": 0.1466
+    },
+    "alligator_crack": {
+     "tp": 54,
+     "fp": 49,
+     "fn": 819,
+     "precision": 0.5243,
+     "recall": 0.0619,
+     "f1": 0.1107
+    },
+    "pothole": {
+     "tp": 25,
+     "fp": 119,
+     "fn": 322,
+     "precision": 0.1736,
+     "recall": 0.072,
+     "f1": 0.1018
+    },
+    "all": {
+     "tp": 325,
+     "fp": 1149,
+     "fn": 2057,
+     "precision": 0.2205,
+     "recall": 0.1364,
+     "f1": 0.1686
+    }
+   }
+  },
+  "val_japan": {
+   "weights": "/Users/rabii/Desktop/road_damage_detection_2026/models/yolo11n_rdd_full640.pt",
+   "list": "val_japan",
+   "n_images": 1364,
+   "imgsz": 640,
+   "overall": {
+    "precision": 0.2196,
+    "recall": 0.2452,
+    "mAP50": 0.118,
+    "mAP50_95": 0.0409
+   },
+   "per_class": {
+    "longitudinal_crack": {
+     "precision": 0.1187,
+     "recall": 0.4263,
+     "mAP50": 0.1353,
+     "mAP50_95": 0.0462,
+     "instances": 577
+    },
+    "transverse_crack": {
+     "precision": 0.1746,
+     "recall": 0.2212,
+     "mAP50": 0.0801,
+     "mAP50_95": 0.0217,
+     "instances": 642
+    },
+    "alligator_crack": {
+     "precision": 0.4452,
+     "recall": 0.147,
+     "mAP50": 0.1975,
+     "mAP50_95": 0.0749,
+     "instances": 959
+    },
+    "pothole": {
+     "precision": 0.14,
+     "recall": 0.1864,
+     "mAP50": 0.0591,
+     "mAP50_95": 0.0211,
+     "instances": 354
+    }
+   },
+   "operating_point": {
+    "conf": 0.25,
+    "nms_iou": 0.5,
+    "iou_match": 0.5,
+    "longitudinal_crack": {
+     "tp": 179,
+     "fp": 825,
+     "fn": 398,
+     "precision": 0.1783,
+     "recall": 0.3102,
+     "f1": 0.2264
+    },
+    "transverse_crack": {
+     "tp": 63,
+     "fp": 243,
+     "fn": 579,
+     "precision": 0.2059,
+     "recall": 0.0981,
+     "f1": 0.1329
+    },
+    "alligator_crack": {
+     "tp": 66,
+     "fp": 49,
+     "fn": 893,
+     "precision": 0.5739,
+     "recall": 0.0688,
+     "f1": 0.1229
+    },
+    "pothole": {
+     "tp": 40,
+     "fp": 132,
+     "fn": 314,
+     "precision": 0.2326,
+     "recall": 0.113,
+     "f1": 0.1521
+    },
+    "all": {
+     "tp": 348,
+     "fp": 1249,
+     "fn": 2184,
+     "precision": 0.2179,
+     "recall": 0.1374,
+     "f1": 0.1686
+    }
+   }
+  }
+ }
+}

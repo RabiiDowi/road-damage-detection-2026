@@ -1,0 +1,56 @@
+# =====================================================================
+# Suggested maintenance actions (PROTOTYPE RULES).
+# These are generic suggestions based on common pavement-maintenance
+# practice. They are NOT a professional engineering diagnosis and must be
+# confirmed by an on-site inspection by a qualified engineer.
+# =====================================================================
+
+label: "Suggested maintenance action"
+disclaimer: >-
+  Automated suggestion from an image-based prototype, based on the apparent
+  size of the damage in the image. Not a professional engineering diagnosis;
+  confirm with an on-site inspection.
+
+# Each class maps to a rule group.
+class_groups:
+  pothole: pothole
+  alligator_crack: alligator_crack
+  longitudinal_crack: linear_crack
+  transverse_crack: linear_crack
+  crack: linear_crack
+
+rules:
+  pothole:
+    Low:
+      action: Monitor and schedule minor patching.
+      priority: routine
+    Medium:
+      action: Localized asphalt patching (cut, clean, fill and compact).
+      priority: planned
+    High:
+      action: Urgent patching and inspection of the surrounding pavement and base layer.
+      priority: urgent
+  linear_crack:
+    Low:
+      action: Crack sealing to prevent water ingress.
+      priority: routine
+    Medium:
+      action: Crack sealing plus a pavement condition inspection.
+      priority: planned
+    High:
+      action: Consider resurfacing; a structural inspection may be required.
+      priority: urgent
+  alligator_crack:
+    Low:
+      action: Seal and monitor; fatigue cracking tends to progress.
+      priority: planned
+    Medium:
+      action: Partial-depth patching and inspection of drainage / base condition.
+      priority: planned
+    High:
+      action: Full-depth repair or resurfacing; structural inspection recommended.
+      priority: urgent
+
+fallback:
+  action: Manual inspection recommended (no rule defined for this damage type).
+  priority: planned

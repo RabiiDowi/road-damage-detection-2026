@@ -1,0 +1,224 @@
+{
+ "run": "B1u_japan640_norfs_s0",
+ "exp": "B1u_japan640_norfs",
+ "seed": 0,
+ "recipe": {
+  "model": "yolo11n.pt",
+  "train": "japan_train_unique",
+  "val": "val_ci_japan",
+  "imgsz": 640,
+  "epochs": 80,
+  "batch": 16,
+  "patience": 20,
+  "question": "RFS still needed with more data? (optional)",
+  "optimizer": "auto",
+  "cos_lr": true,
+  "close_mosaic": 5
+ },
+ "status": "complete",
+ "message": "",
+ "cache": "False",
+ "workers": 2,
+ "device": "1",
+ "env": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92700,
+  "ultralytics": "8.4.231",
+  "numpy": "2.1.3",
+  "opencv": "4.14.0",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "sessions": [
+  {
+   "started": 1796929666.0604665,
+   "ended": 1796939836.1643236,
+   "epochs_this_session": 81,
+   "mean_epoch_s": 126.4,
+   "status": "complete"
+  }
+ ],
+ "epochs_completed": 80,
+ "best_epoch_by_fitness": 62,
+ "train_time_h": 2.83,
+ "test": {
+  "test_ci": {
+   "weights": "/kaggle/working/runs/B1u_japan640_norfs_s0/weights/best.pt",
+   "list": "test_ci",
+   "n_images": 452,
+   "imgsz": 640,
+   "overall": {
+    "precision": 0.4873,
+    "recall": 0.4791,
+    "mAP50": 0.4427,
+    "mAP50_95": 0.1767
+   },
+   "per_class": {
+    "longitudinal_crack": {
+     "precision": 0.4944,
+     "recall": 0.5131,
+     "mAP50": 0.4719,
+     "mAP50_95": 0.193,
+     "instances": 267
+    },
+    "transverse_crack": {
+     "precision": 0.4129,
+     "recall": 0.3425,
+     "mAP50": 0.3116,
+     "mAP50_95": 0.1165,
+     "instances": 73
+    },
+    "alligator_crack": {
+     "precision": 0.5916,
+     "recall": 0.6379,
+     "mAP50": 0.5867,
+     "mAP50_95": 0.2482,
+     "instances": 174
+    },
+    "pothole": {
+     "precision": 0.4504,
+     "recall": 0.4228,
+     "mAP50": 0.4005,
+     "mAP50_95": 0.1491,
+     "instances": 281
+    }
+   },
+   "operating_point": {
+    "conf": 0.25,
+    "nms_iou": 0.5,
+    "iou_match": 0.5,
+    "longitudinal_crack": {
+     "tp": 105,
+     "fp": 67,
+     "fn": 162,
+     "precision": 0.6105,
+     "recall": 0.3933,
+     "f1": 0.4784
+    },
+    "transverse_crack": {
+     "tp": 20,
+     "fp": 15,
+     "fn": 53,
+     "precision": 0.5714,
+     "recall": 0.274,
+     "f1": 0.3704
+    },
+    "alligator_crack": {
+     "tp": 98,
+     "fp": 47,
+     "fn": 76,
+     "precision": 0.6759,
+     "recall": 0.5632,
+     "f1": 0.6144
+    },
+    "pothole": {
+     "tp": 95,
+     "fp": 67,
+     "fn": 186,
+     "precision": 0.5864,
+     "recall": 0.3381,
+     "f1": 0.4289
+    },
+    "all": {
+     "tp": 318,
+     "fp": 196,
+     "fn": 477,
+     "precision": 0.6187,
+     "recall": 0.4,
+     "f1": 0.4859
+    }
+   }
+  },
+  "test_japan": {
+   "weights": "/kaggle/working/runs/B1u_japan640_norfs_s0/weights/best.pt",
+   "list": "test_japan",
+   "n_images": 1271,
+   "imgsz": 640,
+   "overall": {
+    "precision": 0.5521,
+    "recall": 0.5356,
+    "mAP50": 0.5384,
+    "mAP50_95": 0.2511
+   },
+   "per_class": {
+    "longitudinal_crack": {
+     "precision": 0.5182,
+     "recall": 0.494,
+     "mAP50": 0.4957,
+     "mAP50_95": 0.2237,
+     "instances": 585
+    },
+    "transverse_crack": {
+     "precision": 0.4995,
+     "recall": 0.46,
+     "mAP50": 0.4324,
+     "mAP50_95": 0.169,
+     "instances": 577
+    },
+    "alligator_crack": {
+     "precision": 0.6363,
+     "recall": 0.6781,
+     "mAP50": 0.6954,
+     "mAP50_95": 0.3581,
+     "instances": 873
+    },
+    "pothole": {
+     "precision": 0.5543,
+     "recall": 0.5101,
+     "mAP50": 0.5302,
+     "mAP50_95": 0.2536,
+     "instances": 347
+    }
+   },
+   "operating_point": {
+    "conf": 0.25,
+    "nms_iou": 0.5,
+    "iou_match": 0.5,
+    "longitudinal_crack": {
+     "tp": 228,
+     "fp": 155,
+     "fn": 357,
+     "precision": 0.5953,
+     "recall": 0.3897,
+     "f1": 0.4711
+    },
+    "transverse_crack": {
+     "tp": 204,
+     "fp": 145,
+     "fn": 373,
+     "precision": 0.5845,
+     "recall": 0.3536,
+     "f1": 0.4406
+    },
+    "alligator_crack": {
+     "tp": 543,
+     "fp": 232,
+     "fn": 330,
+     "precision": 0.7006,
+     "recall": 0.622,
+     "f1": 0.659
+    },
+    "pothole": {
+     "tp": 160,
+     "fp": 72,
+     "fn": 187,
+     "precision": 0.6897,
+     "recall": 0.4611,
+     "f1": 0.5527
+    },
+    "all": {
+     "tp": 1135,
+     "fp": 604,
+     "fn": 1247,
+     "precision": 0.6527,
+     "recall": 0.4765,
+     "f1": 0.5508
+    }
+   }
+  }
+ }
+}

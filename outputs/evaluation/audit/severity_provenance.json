@@ -1,0 +1,234 @@
+{
+ "thresholds_in_config": {
+  "pothole": [
+   0.013,
+   0.063
+  ],
+  "alligator_crack": [
+   0.14,
+   0.32
+  ],
+  "longitudinal_crack": [
+   0.24,
+   0.36
+  ],
+  "transverse_crack": [
+   0.24,
+   0.36
+  ],
+  "crack": [
+   0.24,
+   0.36
+  ]
+ },
+ "sets": {
+  "baseline_train": {
+   "alligator_crack": {
+    "n_boxes": 804,
+    "p50": 0.1393,
+    "p85": 0.3225,
+    "share_low_med_high_current_thresholds": [
+     0.502,
+     0.342,
+     0.155
+    ]
+   },
+   "linear_pooled": {
+    "n_boxes": 1536,
+    "p50": 0.2361,
+    "p85": 0.3611,
+    "share_low_med_high_current_thresholds": [
+     0.511,
+     0.335,
+     0.154
+    ]
+   },
+   "longitudinal_crack": {
+    "n_boxes": 1212,
+    "p50": 0.2361,
+    "p85": 0.35,
+    "share_low_med_high_current_thresholds": [
+     0.514,
+     0.352,
+     0.134
+    ]
+   },
+   "pothole": {
+    "n_boxes": 1304,
+    "p50": 0.0134,
+    "p85": 0.0625,
+    "share_low_med_high_current_thresholds": [
+     0.493,
+     0.358,
+     0.149
+    ]
+   },
+   "transverse_crack": {
+    "n_boxes": 324,
+    "p50": 0.2394,
+    "p85": 0.4083,
+    "share_low_med_high_current_thresholds": [
+     0.5,
+     0.272,
+     0.228
+    ]
+   }
+  },
+  "full640_unique": {
+   "alligator_crack": {
+    "n_boxes": 1496,
+    "p50": 0.1471,
+    "p85": 0.3302,
+    "share_low_med_high_current_thresholds": [
+     0.483,
+     0.345,
+     0.172
+    ]
+   },
+   "linear_pooled": {
+    "n_boxes": 2088,
+    "p50": 0.2454,
+    "p85": 0.3889,
+    "share_low_med_high_current_thresholds": [
+     0.477,
+     0.331,
+     0.191
+    ]
+   },
+   "longitudinal_crack": {
+    "n_boxes": 1759,
+    "p50": 0.2472,
+    "p85": 0.3826,
+    "share_low_med_high_current_thresholds": [
+     0.475,
+     0.342,
+     0.184
+    ]
+   },
+   "pothole": {
+    "n_boxes": 2345,
+    "p50": 0.0137,
+    "p85": 0.0619,
+    "share_low_med_high_current_thresholds": [
+     0.483,
+     0.369,
+     0.148
+    ]
+   },
+   "transverse_crack": {
+    "n_boxes": 329,
+    "p50": 0.2407,
+    "p85": 0.4106,
+    "share_low_med_high_current_thresholds": [
+     0.492,
+     0.277,
+     0.231
+    ]
+   }
+  },
+  "full640_rfs": {
+   "alligator_crack": {
+    "n_boxes": 1741,
+    "p50": 0.1433,
+    "p85": 0.3292,
+    "share_low_med_high_current_thresholds": [
+     0.495,
+     0.337,
+     0.168
+    ]
+   },
+   "linear_pooled": {
+    "n_boxes": 3070,
+    "p50": 0.2403,
+    "p85": 0.3817,
+    "share_low_med_high_current_thresholds": [
+     0.498,
+     0.321,
+     0.181
+    ]
+   },
+   "longitudinal_crack": {
+    "n_boxes": 2232,
+    "p50": 0.2407,
+    "p85": 0.3722,
+    "share_low_med_high_current_thresholds": [
+     0.497,
+     0.338,
+     0.165
+    ]
+   },
+   "pothole": {
+    "n_boxes": 2836,
+    "p50": 0.0137,
+    "p85": 0.0624,
+    "share_low_med_high_current_thresholds": [
+     0.483,
+     0.368,
+     0.149
+    ]
+   },
+   "transverse_crack": {
+    "n_boxes": 838,
+    "p50": 0.2394,
+    "p85": 0.4045,
+    "share_low_med_high_current_thresholds": [
+     0.5,
+     0.276,
+     0.224
+    ]
+   }
+  },
+  "test": {
+   "alligator_crack": {
+    "n_boxes": 174,
+    "p50": 0.1344,
+    "p85": 0.31,
+    "share_low_med_high_current_thresholds": [
+     0.517,
+     0.351,
+     0.132
+    ]
+   },
+   "linear_pooled": {
+    "n_boxes": 340,
+    "p50": 0.2356,
+    "p85": 0.373,
+    "share_low_med_high_current_thresholds": [
+     0.515,
+     0.321,
+     0.165
+    ]
+   },
+   "longitudinal_crack": {
+    "n_boxes": 267,
+    "p50": 0.24,
+    "p85": 0.3706,
+    "share_low_med_high_current_thresholds": [
+     0.498,
+     0.337,
+     0.165
+    ]
+   },
+   "pothole": {
+    "n_boxes": 281,
+    "p50": 0.0122,
+    "p85": 0.0636,
+    "share_low_med_high_current_thresholds": [
+     0.509,
+     0.338,
+     0.153
+    ]
+   },
+   "transverse_crack": {
+    "n_boxes": 73,
+    "p50": 0.23,
+    "p85": 0.3843,
+    "share_low_med_high_current_thresholds": [
+     0.575,
+     0.26,
+     0.164
+    ]
+   }
+  }
+ }
+}

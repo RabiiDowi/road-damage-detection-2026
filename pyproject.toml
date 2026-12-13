@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "roaddamage"
+version = "1.0.0"
+description = "Explainable road damage detection, severity assessment and maintenance recommendation (core library)"
+requires-python = ">=3.10,<3.14"
+
+[tool.setuptools.packages.find]
+where = ["ml"]
+include = ["roaddamage*"]
+
+[tool.pytest.ini_options]
+testpaths = ["backend/tests"]
+pythonpath = ["backend", "ml"]

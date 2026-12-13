@@ -1,0 +1,20 @@
+| metric | yolo11n_rdd | yolo11s_rdd |
+|---|---|---|
+| precision | 0.4033 | 0.3369 |
+| recall | 0.3767 | 0.404 |
+| mAP50 | 0.343 | 0.3275 |
+| mAP50_95 | 0.133 | 0.1196 |
+| P@conf | 0.5591 | 0.5865 |
+| R@conf | 0.2679 | 0.2516 |
+| F1@conf | 0.3622 | 0.3521 |
+| mAP50_longitudinal_crack | 0.3892 | 0.354 |
+| mAP50_transverse_crack | 0.1774 | 0.1628 |
+| mAP50_alligator_crack | 0.4931 | 0.4478 |
+| mAP50_pothole | 0.3122 | 0.3452 |
+| latency_mps_ms | 11.51 | 22.29 |
+| latency_cpu_ms | 41.05 | 80.35 |
+| fps_cpu | 24.4 | 12.4 |
+| size_mb | 5.49 | 19.16 |
+| params_m | 2.61 | 9.43 |
+| train_time_min | 57.0 | 95.4 |
+| epochs | 25.0 | 25.0 |

@@ -1,0 +1,94 @@
+# =====================================================================
+# Main configuration for the Road Damage AI pipeline.
+# All paths are relative to the repository root.
+# Severity thresholds live in severity.yaml; maintenance rules in
+# recommendations.yaml so they can be edited without touching code.
+# =====================================================================
+
+paths:
+  raw_data: data/raw
+  # Deployed model's dataset: baseline val/test (byte-identical) + enlarged train set with
+  # repeat-factor sampling, built by ml/prepare_experiment_dataset.py. The 3,000-image
+  # baseline subset (data/processed/rdd_subset) is built with the frozen baseline config
+  # (ml/experiments/baseline512) and must exist first.
+  processed_data: data/processed/rdd_full640
+  models_dir: models
+  runs_dir: outputs/runs
+  predictions_dir: outputs/predictions
+  explanations_dir: outputs/explanations
+  evaluation_dir: outputs/evaluation
+
+dataset:
+  # RDD2022 on figshare (CC BY 4.0). The archive is one 13 GB zip that
+  # contains one *uncompressed* zip per country, so download_dataset.py
+  # fetches only the selected countries using HTTP range requests.
+  source_url: https://ndownloader.figshare.com/files/38030910
+  countries: [Czech, India]
+
+  # RDD2022 label code -> project class name. Labels not listed here are
+  # dropped (e.g. D43 white-line blur, D44 crosswalk blur, Repair, Block crack).
+  # To use the reduced 2-class scope, map D00/D10/D20 -> crack.
+  class_map:
+    D00: longitudinal_crack
+    D10: transverse_crack
+    D20: alligator_crack
+    D40: pothole
+  # Order defines the YOLO class index.
+  classes: [longitudinal_crack, transverse_crack, alligator_crack, pothole]
+
+  # Subset size (keeps training realistic on a laptop). null = use all.
+  max_images: 3000
+  # Fraction of the kept images that contain no target damage (hard negatives).
+  background_fraction: 0.10
+  split: {train: 0.70, val: 0.15, test: 0.15}
+  seed: 42
+  min_box_size_px: 4   # boxes smaller than this (either side) are dropped as annotation noise
+
+model:
+  # Which trained weights the backend / inference use by default.
+  # Final model (promoted 11 Dec 2026): YOLO11s, 640 px, trained on Czech+India+Japan+US
+  # (Kaggle run C1_us640_11s_rfs_s1, selected on validation). Ships a per-class calibration
+  # sidecar models/yolo11s_rdd_expanded640.calibration.json (thresholds + calibrated confidence).
+  # Previous deployed model: models/yolo11n_rdd_full640.pt (YOLO11n full640, 10 Dec 2026);
+  # original baseline: models/yolo11n_rdd.pt. Both are kept unchanged as comparison points.
+  default_weights: models/yolo11s_rdd_expanded640.pt
+  # Candidates compared in the evaluation study (name -> pretrained checkpoint).
+  candidates:
+    yolo11n: yolo11n.pt
+    yolo11s: yolo11s.pt
+
+training:
+  # Runs on an 8 GB Apple M1 (MPS), AMP off. Benchmarks on this machine: AMP on MPS was
+  # ~3x slower and swapped memory; 640 px / batch 16 did not fit in RAM, 640 px / batch 8
+  # does (MPS ~2.3 GB, ~4.8 min/epoch). On a CUDA GPU, amp true is recommended.
+  # Deployed recipe (full640). Baseline recipe (25 ep / 512 px / batch 16 / patience 10)
+  # is frozen in ml/experiments/baseline512/config.yaml.
+  epochs: 60
+  imgsz: 640          # RDD India/Czech images are 720/600 px; 640 is close to native
+  batch: 8            # nominal batch stays 64 via Ultralytics nbs gradient accumulation
+  patience: 15
+  run_suffix: _rdd_full640   # train.py names runs <model><suffix>; keeps the baseline run/weights safe
+  amp: auto           # auto -> off on Apple MPS (slower + more memory there), on for CUDA
+  device: auto        # auto -> mps on Apple Silicon, cuda if available, else cpu
+  workers: 2
+  optimizer: auto
+  cos_lr: true
+  close_mosaic: 5
+
+inference:
+  conf_threshold: 0.25
+  iou_threshold: 0.5
+  imgsz: 640          # must match training.imgsz
+  max_detections: 50
+  device: auto
+
+explainability:
+  # gradcam  : per-detection, gradient-based (HiResCAM-style) on the neck
+  #            feature maps that feed the Detect head (class-discriminative).
+  # eigencam : gradient-free first principal component of a feature map
+  #            (class-agnostic overview; used as a baseline).
+  method: gradcam
+  eigencam_layer: -2         # index into model.model (the last neck block before Detect)
+  colormap: jet
+  overlay_alpha: 0.45
+  blur_kernel: 0             # optional Gaussian smoothing of the heatmap (0 = off)

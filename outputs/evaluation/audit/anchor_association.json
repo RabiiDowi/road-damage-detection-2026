@@ -1,0 +1,26 @@
+{
+ "final": {
+  "detections": 552,
+  "images_with_2plus_detections": 138,
+  "same_class_pairs_overlapping_iou_ge_0.3": 27,
+  "anchor_collisions_old_rule": 1,
+  "anchor_collisions_one_to_one_rule": 0,
+  "matched_iou_min": 0.4629,
+  "matched_iou_median": 0.9987,
+  "share_matched_iou_ge_0.95": 0.9964,
+  "abs_prob_minus_conf_max": 0.2931,
+  "abs_prob_minus_conf_median": 0.0
+ },
+ "baseline": {
+  "detections": 381,
+  "images_with_2plus_detections": 85,
+  "same_class_pairs_overlapping_iou_ge_0.3": 18,
+  "anchor_collisions_old_rule": 0,
+  "anchor_collisions_one_to_one_rule": 0,
+  "matched_iou_min": 0.7939,
+  "matched_iou_median": 0.9988,
+  "share_matched_iou_ge_0.95": 0.9843,
+  "abs_prob_minus_conf_max": 0.1515,
+  "abs_prob_minus_conf_median": 0.0
+ }
+}

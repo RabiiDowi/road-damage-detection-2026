@@ -1,0 +1,23 @@
+{
+ "baseline": {
+  "headline_ultralytics_val": 0.343,
+  "old_pipeline_nms0.5": 0.3408,
+  "old_pipeline_nms0.6": 0.3307,
+  "ultralytics_val_batch1_nms0.6": 0.343,
+  "ultralytics_val_batch1_nms0.5": 0.3518
+ },
+ "final": {
+  "headline_ultralytics_val": 0.4167,
+  "old_pipeline_nms0.5": 0.4344,
+  "old_pipeline_nms0.6": 0.4274,
+  "ultralytics_val_batch1_nms0.6": 0.4167,
+  "ultralytics_val_batch1_nms0.5": 0.42
+ },
+ "delta_final_minus_baseline": {
+  "headline (Ultralytics, NMS 0.6)": 0.0737,
+  "Ultralytics, NMS 0.5": 0.0682,
+  "old greedy pipeline, NMS 0.5 (old bootstrap)": 0.0936,
+  "old greedy pipeline, NMS 0.6": 0.0967
+ },
+ "conclusion": "Batch size/letterbox does not matter (val batch 1 == batch 8). NMS IoU is not the cause either. The gap comes from the matching rule: the old script matched each prediction greedily by confidence at IoU 0.5, Ultralytics matches by IoU. That rule favours the final model (+0.018) and penalises the baseline (-0.002), inflating the difference from 0.074 to 0.094. The improvement is positive under every convention (0.068-0.097), but its size depends on the convention; the headline convention gives +0.074."
+}

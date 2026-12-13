@@ -1,0 +1,149 @@
+{
+ "machine": "Apple M1, 8 GB RAM",
+ "images": [
+  "India_009051.jpg",
+  "India_000155.jpg",
+  "India_007518.jpg",
+  "India_000466.jpg",
+  "Czech_000318.jpg",
+  "Czech_002647.jpg",
+  "India_000948.jpg",
+  "India_000821.jpg",
+  "India_000412.jpg",
+  "India_007699.jpg",
+  "India_008597.jpg",
+  "Czech_003050.jpg",
+  "India_000811.jpg",
+  "India_000053.jpg",
+  "India_002233.jpg",
+  "Czech_002354.jpg",
+  "India_000944.jpg",
+  "Czech_000969.jpg",
+  "Czech_002708.jpg",
+  "India_007458.jpg",
+  "Japan_002159.jpg",
+  "Japan_013043.jpg",
+  "Japan_004986.jpg",
+  "Japan_010990.jpg",
+  "Japan_012396.jpg",
+  "Japan_002671.jpg",
+  "Japan_006157.jpg",
+  "Japan_002201.jpg",
+  "Japan_001487.jpg",
+  "Japan_006370.jpg",
+  "Japan_009499.jpg",
+  "Japan_011650.jpg",
+  "Japan_002205.jpg",
+  "Japan_006560.jpg",
+  "Japan_008853.jpg",
+  "Japan_006174.jpg",
+  "Japan_012646.jpg",
+  "Japan_003896.jpg",
+  "Japan_011380.jpg",
+  "Japan_009961.jpg",
+  "United_States_003003.jpg",
+  "United_States_003283.jpg",
+  "United_States_001116.jpg",
+  "United_States_000138.jpg",
+  "United_States_003811.jpg",
+  "United_States_000064.jpg",
+  "United_States_000320.jpg",
+  "United_States_001983.jpg",
+  "United_States_004209.jpg",
+  "United_States_004140.jpg",
+  "United_States_000051.jpg",
+  "United_States_004126.jpg",
+  "United_States_003205.jpg",
+  "United_States_001741.jpg",
+  "United_States_001074.jpg",
+  "United_States_001733.jpg",
+  "United_States_004545.jpg",
+  "United_States_000139.jpg",
+  "United_States_000920.jpg",
+  "United_States_003881.jpg"
+ ],
+ "models": {
+  "final (YOLO11s expanded640)": {
+   "file_mb": 19.19,
+   "parameters_M": 9.43,
+   "GFLOPs_640": 21.7,
+   "inference_mps": {
+    "n": 60,
+    "mean_ms": 34.6,
+    "median_ms": 34.6,
+    "p90_ms": 35.6,
+    "throughput_img_s": 28.9
+   },
+   "inference_cpu": {
+    "n": 60,
+    "mean_ms": 107.0,
+    "median_ms": 103.8,
+    "p90_ms": 109.7,
+    "throughput_img_s": 9.34
+   },
+   "pipeline_with_xai_mps": {
+    "n": 60,
+    "mean_ms": 313.5,
+    "median_ms": 305.8,
+    "p90_ms": 442.9,
+    "throughput_img_s": 3.19
+   },
+   "mean_detections_per_image": 2.15,
+   "pipeline_without_xai_mps": {
+    "n": 60,
+    "mean_ms": 34.4,
+    "median_ms": 34.1,
+    "p90_ms": 35.8,
+    "throughput_img_s": 29.11
+   },
+   "api_request_end_to_end": {
+    "n": 60,
+    "mean_ms": 324.4,
+    "median_ms": 316.8,
+    "p90_ms": 455.8,
+    "throughput_img_s": 3.08
+   }
+  },
+  "deployed (YOLO11n full640)": {
+   "file_mb": 5.51,
+   "parameters_M": 2.61,
+   "GFLOPs_640": 6.6,
+   "inference_mps": {
+    "n": 60,
+    "mean_ms": 16.5,
+    "median_ms": 16.7,
+    "p90_ms": 17.2,
+    "throughput_img_s": 60.69
+   },
+   "inference_cpu": {
+    "n": 60,
+    "mean_ms": 61.8,
+    "median_ms": 62.0,
+    "p90_ms": 64.8,
+    "throughput_img_s": 16.18
+   },
+   "pipeline_with_xai_mps": {
+    "n": 60,
+    "mean_ms": 167.0,
+    "median_ms": 159.9,
+    "p90_ms": 254.8,
+    "throughput_img_s": 5.99
+   },
+   "mean_detections_per_image": 1.75,
+   "pipeline_without_xai_mps": {
+    "n": 60,
+    "mean_ms": 16.6,
+    "median_ms": 16.8,
+    "p90_ms": 17.2,
+    "throughput_img_s": 60.36
+   },
+   "api_request_end_to_end": {
+    "n": 60,
+    "mean_ms": 177.7,
+    "median_ms": 174.3,
+    "p90_ms": 259.3,
+    "throughput_img_s": 5.63
+   }
+  }
+ }
+}

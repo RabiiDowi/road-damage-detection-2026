@@ -1,0 +1,21 @@
+{
+  "model": "yolo11n",
+  "pretrained": "yolo11n.pt",
+  "run_dir": "/Users/rabii/Desktop/road_damage_detection_2026/outputs/runs/yolo11n_rdd",
+  "weights": "/Users/rabii/Desktop/road_damage_detection_2026/models/yolo11n_rdd.pt",
+  "epochs_requested": 25,
+  "imgsz": 512,
+  "batch": 16,
+  "device": "mps",
+  "amp": false,
+  "fraction": 1.0,
+  "train_time_min": 57,
+  "final_metrics": {
+    "metrics/precision(B)": 0.3646,
+    "metrics/recall(B)": 0.3646,
+    "metrics/mAP50(B)": 0.3144,
+    "metrics/mAP50-95(B)": 0.1245,
+    "fitness": 0.1245
+  },
+  "note": "Wall-clock ~52 min (epochs 1-23, until machine shutdown) + ~5 min after resuming from last.pt; includes per-epoch validation."
+}

@@ -1,0 +1,224 @@
+{
+ "run": "A1_baseline512_e60_s0",
+ "exp": "A1_baseline512_e60",
+ "seed": 0,
+ "recipe": {
+  "model": "yolo11n.pt",
+  "train": "baseline_train",
+  "val": "val_ci",
+  "imgsz": 512,
+  "epochs": 60,
+  "batch": 16,
+  "patience": 15,
+  "question": "schedule: does training longer explain the gain? (audit M2)",
+  "optimizer": "auto",
+  "cos_lr": true,
+  "close_mosaic": 5
+ },
+ "status": "complete",
+ "message": "",
+ "cache": "False",
+ "workers": 2,
+ "device": "1",
+ "env": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92700,
+  "ultralytics": "8.4.231",
+  "numpy": "2.1.3",
+  "opencv": "4.14.0",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "sessions": [
+  {
+   "started": 1796900280.5321379,
+   "ended": 1796901912.1736376,
+   "epochs_this_session": 61,
+   "mean_epoch_s": 26.9,
+   "status": "complete"
+  }
+ ],
+ "epochs_completed": 60,
+ "best_epoch_by_fitness": 49,
+ "train_time_h": 0.45,
+ "test": {
+  "test_ci": {
+   "weights": "/kaggle/working/runs/A1_baseline512_e60_s0/weights/best.pt",
+   "list": "test_ci",
+   "n_images": 452,
+   "imgsz": 512,
+   "overall": {
+    "precision": 0.4107,
+    "recall": 0.3953,
+    "mAP50": 0.376,
+    "mAP50_95": 0.1509
+   },
+   "per_class": {
+    "longitudinal_crack": {
+     "precision": 0.4614,
+     "recall": 0.4232,
+     "mAP50": 0.3985,
+     "mAP50_95": 0.1541,
+     "instances": 267
+    },
+    "transverse_crack": {
+     "precision": 0.2537,
+     "recall": 0.2328,
+     "mAP50": 0.2231,
+     "mAP50_95": 0.0936,
+     "instances": 73
+    },
+    "alligator_crack": {
+     "precision": 0.4587,
+     "recall": 0.5977,
+     "mAP50": 0.5383,
+     "mAP50_95": 0.2263,
+     "instances": 174
+    },
+    "pothole": {
+     "precision": 0.4688,
+     "recall": 0.3274,
+     "mAP50": 0.344,
+     "mAP50_95": 0.1296,
+     "instances": 281
+    }
+   },
+   "operating_point": {
+    "conf": 0.25,
+    "nms_iou": 0.5,
+    "iou_match": 0.5,
+    "longitudinal_crack": {
+     "tp": 85,
+     "fp": 54,
+     "fn": 182,
+     "precision": 0.6115,
+     "recall": 0.3184,
+     "f1": 0.4187
+    },
+    "transverse_crack": {
+     "tp": 12,
+     "fp": 13,
+     "fn": 61,
+     "precision": 0.48,
+     "recall": 0.1644,
+     "f1": 0.2449
+    },
+    "alligator_crack": {
+     "tp": 82,
+     "fp": 72,
+     "fn": 92,
+     "precision": 0.5325,
+     "recall": 0.4713,
+     "f1": 0.5
+    },
+    "pothole": {
+     "tp": 58,
+     "fp": 38,
+     "fn": 223,
+     "precision": 0.6042,
+     "recall": 0.2064,
+     "f1": 0.3077
+    },
+    "all": {
+     "tp": 237,
+     "fp": 177,
+     "fn": 558,
+     "precision": 0.5725,
+     "recall": 0.2981,
+     "f1": 0.3921
+    }
+   }
+  },
+  "test_japan": {
+   "weights": "/kaggle/working/runs/A1_baseline512_e60_s0/weights/best.pt",
+   "list": "test_japan",
+   "n_images": 1271,
+   "imgsz": 512,
+   "overall": {
+    "precision": 0.2509,
+    "recall": 0.2308,
+    "mAP50": 0.1414,
+    "mAP50_95": 0.048
+   },
+   "per_class": {
+    "longitudinal_crack": {
+     "precision": 0.1534,
+     "recall": 0.3983,
+     "mAP50": 0.1758,
+     "mAP50_95": 0.0577,
+     "instances": 585
+    },
+    "transverse_crack": {
+     "precision": 0.1781,
+     "recall": 0.1421,
+     "mAP50": 0.076,
+     "mAP50_95": 0.0186,
+     "instances": 577
+    },
+    "alligator_crack": {
+     "precision": 0.525,
+     "recall": 0.1581,
+     "mAP50": 0.2325,
+     "mAP50_95": 0.0854,
+     "instances": 873
+    },
+    "pothole": {
+     "precision": 0.147,
+     "recall": 0.2248,
+     "mAP50": 0.0812,
+     "mAP50_95": 0.0302,
+     "instances": 347
+    }
+   },
+   "operating_point": {
+    "conf": 0.25,
+    "nms_iou": 0.5,
+    "iou_match": 0.5,
+    "longitudinal_crack": {
+     "tp": 157,
+     "fp": 436,
+     "fn": 428,
+     "precision": 0.2648,
+     "recall": 0.2684,
+     "f1": 0.2666
+    },
+    "transverse_crack": {
+     "tp": 24,
+     "fp": 51,
+     "fn": 553,
+     "precision": 0.32,
+     "recall": 0.0416,
+     "f1": 0.0736
+    },
+    "alligator_crack": {
+     "tp": 68,
+     "fp": 45,
+     "fn": 805,
+     "precision": 0.6018,
+     "recall": 0.0779,
+     "f1": 0.1379
+    },
+    "pothole": {
+     "tp": 39,
+     "fp": 105,
+     "fn": 308,
+     "precision": 0.2708,
+     "recall": 0.1124,
+     "f1": 0.1589
+    },
+    "all": {
+     "tp": 288,
+     "fp": 637,
+     "fn": 2094,
+     "precision": 0.3114,
+     "recall": 0.1209,
+     "f1": 0.1742
+    }
+   }
+  }
+ }
+}

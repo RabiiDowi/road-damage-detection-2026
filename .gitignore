@@ -1,0 +1,53 @@
+# Python
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.egg-info/
+
+# Data and large artefacts (re-creatable with the scripts)
+data/raw/*
+!data/raw/.gitkeep
+data/processed/*
+!data/processed/.gitkeep
+models/*.pt
+!models/.gitkeep
+outputs/runs/
+outputs/predictions/*
+!outputs/predictions/.gitkeep
+outputs/explanations/*
+!outputs/explanations/.gitkeep
+outputs/evaluation/*/val_*
+backend/storage/
+backend/*.db
+
+# Node
+frontend/node_modules/
+frontend/dist/
+
+# Env / OS / IDE
+.env
+.DS_Store
+.idea/
+.vscode/
+
+# Kaggle: credentials must never live in the repo; downloaded outputs and the upload pack are large
+kaggle.json
+access_token
+.kaggle/
+outputs/kaggle/
+data/processed/kaggle_pack/
+data/processed/kaggle_upload/
+
+# Keep the repo small: intermediate weights and evaluation caches stay local.
+# Only the final model (used by the app) is committed.
+*.pt
+!models/yolo11s_rdd_expanded640.pt
+*.pkl
+backend/storage_archive*/
+.claude/settings.local.json
+submission/_build/node_modules/
+~$*
+
+# Personal presentation preparation (kept local, not public)
+submission/3_PERSONAL_PREPARATION/

@@ -1,0 +1,54 @@
+{
+ "platt": [
+  1.4561,
+  0.7609
+ ],
+ "per_class_test": {
+  "longitudinal_crack": {
+   "n_test": 180,
+   "n_val": 204,
+   "precision": 0.572,
+   "mean_raw": 0.429,
+   "mean_platt": 0.564,
+   "ECE_raw": 0.143,
+   "ECE_platt": 0.037
+  },
+  "transverse_crack": {
+   "n_test": 47,
+   "n_val": 41,
+   "precision": 0.532,
+   "mean_raw": 0.395,
+   "mean_platt": 0.514,
+   "ECE_raw": 0.166,
+   "ECE_platt": 0.081
+  },
+  "alligator_crack": {
+   "n_test": 161,
+   "n_val": 178,
+   "precision": 0.547,
+   "mean_raw": 0.501,
+   "mean_platt": 0.654,
+   "ECE_raw": 0.079,
+   "ECE_platt": 0.133
+  },
+  "pothole": {
+   "n_test": 164,
+   "n_val": 131,
+   "precision": 0.573,
+   "mean_raw": 0.409,
+   "mean_platt": 0.542,
+   "ECE_raw": 0.164,
+   "ECE_platt": 0.058
+  }
+ },
+ "test_ECE_ci95": {
+  "raw": [
+   0.086,
+   0.158
+  ],
+  "platt": [
+   0.032,
+   0.093
+  ]
+ }
+}

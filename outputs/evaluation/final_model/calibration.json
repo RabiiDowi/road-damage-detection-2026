@@ -1,0 +1,30 @@
+{
+ "model": "models/yolo11s_rdd_expanded640.pt",
+ "weights_sha256": "6aac96cbc31ee8a7c8b81f4093a942e768f0e70ee163b5b8ce99fa8563cc6de2",
+ "fitted_on": "val_b2 (CI+Japan+US validation, 2,544 images)",
+ "thresholds": {
+  "longitudinal_crack": 0.25,
+  "transverse_crack": 0.25,
+  "alligator_crack": 0.25,
+  "pothole": 0.25
+ },
+ "method": "per_class_platt",
+ "params": {
+  "longitudinal_crack": {
+   "a": 1.2355797620190732,
+   "b": 0.5835490015205782
+  },
+  "transverse_crack": {
+   "a": 1.2792919691578233,
+   "b": 0.7740643903077132
+  },
+  "alligator_crack": {
+   "a": 1.2686190066144654,
+   "b": 0.8379346577044795
+  },
+  "pothole": {
+   "a": 1.0774399205163456,
+   "b": 0.4904396777179226
+  }
+ }
+}

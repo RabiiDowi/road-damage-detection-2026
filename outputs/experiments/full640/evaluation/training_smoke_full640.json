@@ -1,0 +1,20 @@
+{
+  "model": "yolo11n",
+  "pretrained": "yolo11n.pt",
+  "run_dir": "/Users/rabii/Desktop/road_damage_detection_2026/outputs/experiments/full640/runs/smoke_full640",
+  "weights": "/Users/rabii/Desktop/road_damage_detection_2026/outputs/experiments/full640/models/smoke_full640.pt",
+  "epochs_requested": 1,
+  "imgsz": 640,
+  "batch": 8,
+  "device": "mps",
+  "amp": false,
+  "fraction": 0.25,
+  "train_time_min": 1.5,
+  "final_metrics": {
+    "metrics/precision(B)": 0.2995,
+    "metrics/recall(B)": 0.0212,
+    "metrics/mAP50(B)": 0.0082,
+    "metrics/mAP50-95(B)": 0.002,
+    "fitness": 0.002
+  }
+}

@@ -1,0 +1,3 @@
+model,precision,recall,mAP50,mAP50_95,P@conf,R@conf,F1@conf,mAP50_longitudinal_crack,mAP50_transverse_crack,mAP50_alligator_crack,mAP50_pothole,latency_mps_ms,latency_cpu_ms,fps_cpu,size_mb,params_m,train_time_min,epochs
+yolo11n_rdd,0.4033,0.3767,0.343,0.133,0.5591,0.2679,0.3622,0.3892,0.1774,0.4931,0.3122,11.51,41.05,24.4,5.49,2.61,57.0,25
+yolo11s_rdd,0.3369,0.404,0.3275,0.1196,0.5865,0.2516,0.3521,0.354,0.1628,0.4478,0.3452,22.29,80.35,12.4,19.16,9.43,95.4,25

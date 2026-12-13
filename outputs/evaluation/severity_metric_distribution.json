@@ -1,0 +1,90 @@
+{
+  "alligator_crack": {
+    "metric": "area_ratio",
+    "n": 804,
+    "thresholds": [
+      0.14,
+      0.32
+    ],
+    "percentiles": {
+      "p10": 0.0337,
+      "p25": 0.0636,
+      "p33": 0.0834,
+      "p50": 0.1393,
+      "p66": 0.1973,
+      "p75": 0.2389,
+      "p90": 0.3568
+    },
+    "level_share": {
+      "Low": 0.502,
+      "Medium": 0.342,
+      "High": 0.155
+    }
+  },
+  "longitudinal_crack": {
+    "metric": "length_ratio",
+    "n": 1212,
+    "thresholds": [
+      0.24,
+      0.36
+    ],
+    "percentiles": {
+      "p10": 0.1273,
+      "p25": 0.175,
+      "p33": 0.1944,
+      "p50": 0.2361,
+      "p66": 0.2801,
+      "p75": 0.3111,
+      "p90": 0.3889
+    },
+    "level_share": {
+      "Low": 0.514,
+      "Medium": 0.352,
+      "High": 0.134
+    }
+  },
+  "pothole": {
+    "metric": "area_ratio",
+    "n": 1304,
+    "thresholds": [
+      0.013,
+      0.063
+    ],
+    "percentiles": {
+      "p10": 0.0032,
+      "p25": 0.0056,
+      "p33": 0.0076,
+      "p50": 0.0134,
+      "p66": 0.0234,
+      "p75": 0.0342,
+      "p90": 0.0883
+    },
+    "level_share": {
+      "Low": 0.493,
+      "Medium": 0.358,
+      "High": 0.149
+    }
+  },
+  "transverse_crack": {
+    "metric": "length_ratio",
+    "n": 324,
+    "thresholds": [
+      0.24,
+      0.36
+    ],
+    "percentiles": {
+      "p10": 0.125,
+      "p25": 0.1608,
+      "p33": 0.1812,
+      "p50": 0.2394,
+      "p66": 0.2989,
+      "p75": 0.349,
+      "p90": 0.455
+    },
+    "level_share": {
+      "Low": 0.5,
+      "Medium": 0.272,
+      "High": 0.228
+    }
+  }
+}

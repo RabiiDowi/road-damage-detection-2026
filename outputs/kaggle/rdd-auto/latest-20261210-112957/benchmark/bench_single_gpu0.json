@@ -1,0 +1,120 @@
+{
+ "tag": "single",
+ "device": "0",
+ "workers": 4,
+ "env": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92700,
+  "ultralytics": "8.4.231",
+  "numpy": "2.1.3",
+  "opencv": "4.14.0",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "cpu_count": 4,
+ "ram_gb": 33.7,
+ "results": [
+  {
+   "config": "n512_b16",
+   "weights": "yolo11n.pt",
+   "imgsz": 512,
+   "batch": 16,
+   "cache": false,
+   "train_images": 2098,
+   "train_epoch_s": 18.5,
+   "train_img_per_s": 113.5,
+   "val_s_450img": 4.2,
+   "wall_incl_setup_s": 39.7,
+   "peak_gpu_mem_reserved_gb": 1.95,
+   "note": "single epoch incl. warm-up; first-epoch throughput is a slight underestimate"
+  },
+  {
+   "config": "n640_b8",
+   "weights": "yolo11n.pt",
+   "imgsz": 640,
+   "batch": 8,
+   "cache": false,
+   "train_images": 4093,
+   "train_epoch_s": 44.9,
+   "train_img_per_s": 91.1,
+   "val_s_450img": 3.7,
+   "wall_incl_setup_s": 57.4,
+   "peak_gpu_mem_reserved_gb": 1.7,
+   "note": "single epoch incl. warm-up; first-epoch throughput is a slight underestimate"
+  },
+  {
+   "config": "n640_b16",
+   "weights": "yolo11n.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "cache": false,
+   "train_images": 4093,
+   "train_epoch_s": 32.3,
+   "train_img_per_s": 126.6,
+   "val_s_450img": 4.0,
+   "wall_incl_setup_s": 45.0,
+   "peak_gpu_mem_reserved_gb": 3.11,
+   "note": "single epoch incl. warm-up; first-epoch throughput is a slight underestimate"
+  },
+  {
+   "config": "n640_b16_ram",
+   "weights": "yolo11n.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "cache": "ram",
+   "train_images": 4093,
+   "train_epoch_s": 30.3,
+   "train_img_per_s": 134.9,
+   "val_s_450img": 3.8,
+   "wall_incl_setup_s": 56.1,
+   "peak_gpu_mem_reserved_gb": 3.02,
+   "note": "single epoch incl. warm-up; first-epoch throughput is a slight underestimate"
+  },
+  {
+   "config": "n768_b16",
+   "weights": "yolo11n.pt",
+   "imgsz": 768,
+   "batch": 16,
+   "cache": false,
+   "train_images": 4093,
+   "train_epoch_s": 42.0,
+   "train_img_per_s": 97.5,
+   "val_s_450img": 4.9,
+   "wall_incl_setup_s": 56.9,
+   "peak_gpu_mem_reserved_gb": 4.22,
+   "note": "single epoch incl. warm-up; first-epoch throughput is a slight underestimate"
+  },
+  {
+   "config": "s640_b16",
+   "weights": "yolo11s.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "cache": false,
+   "train_images": 4093,
+   "train_epoch_s": 51.1,
+   "train_img_per_s": 80.1,
+   "val_s_450img": 5.1,
+   "wall_incl_setup_s": 66.6,
+   "peak_gpu_mem_reserved_gb": 5.45,
+   "note": "single epoch incl. warm-up; first-epoch throughput is a slight underestimate"
+  },
+  {
+   "config": "26n640_b16",
+   "weights": "yolo26n.pt",
+   "imgsz": 640,
+   "batch": 16,
+   "cache": false,
+   "train_images": 4093,
+   "train_epoch_s": 39.3,
+   "train_img_per_s": 104.0,
+   "val_s_450img": 4.1,
+   "wall_incl_setup_s": 52.2,
+   "peak_gpu_mem_reserved_gb": 3.45,
+   "note": "single epoch incl. warm-up; first-epoch throughput is a slight underestimate"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+# =====================================================================
+# EXPERIMENT CONFIG: full640 (see ml/experiments/full640/README.md)
+# Copy of ml/configs/config.yaml; only lines marked EXPERIMENT and the
+# output paths differ. Use with: ROADDAMAGE_CONFIG_DIR=ml/experiments/full640
+# The deployed baseline (ml/configs/config.yaml) is NOT affected.
+# =====================================================================
+# Main configuration for the Road Damage AI pipeline.
+# All paths are relative to the repository root.
+# Severity thresholds live in severity.yaml; maintenance rules in
+# recommendations.yaml so they can be edited without touching code.
+# =====================================================================
+
+paths:
+  raw_data: data/raw
+  processed_data: data/processed/rdd_full640   # EXPERIMENT: larger train set, same val/test
+  models_dir: outputs/experiments/full640/models
+  runs_dir: outputs/experiments/full640/runs
+  predictions_dir: outputs/experiments/full640/predictions
+  explanations_dir: outputs/experiments/full640/explanations
+  evaluation_dir: outputs/experiments/full640/evaluation
+
+dataset:
+  # RDD2022 on figshare (CC BY 4.0). The archive is one 13 GB zip that
+  # contains one *uncompressed* zip per country, so download_dataset.py
+  # fetches only the selected countries using HTTP range requests.
+  source_url: https://ndownloader.figshare.com/files/38030910
+  countries: [Czech, India]
+
+  # RDD2022 label code -> project class name. Labels not listed here are
+  # dropped (e.g. D43 white-line blur, D44 crosswalk blur, Repair, Block crack).
+  # To use the reduced 2-class scope, map D00/D10/D20 -> crack.
+  class_map:
+    D00: longitudinal_crack
+    D10: transverse_crack
+    D20: alligator_crack
+    D40: pothole
+  # Order defines the YOLO class index.
+  classes: [longitudinal_crack, transverse_crack, alligator_crack, pothole]
+
+  # Subset size (keeps training realistic on a laptop). null = use all.
+  max_images: 3000
+  # Fraction of the kept images that contain no target damage (hard negatives).
+  background_fraction: 0.10
+  split: {train: 0.70, val: 0.15, test: 0.15}
+  seed: 42
+  min_box_size_px: 4   # boxes smaller than this (either side) are dropped as annotation noise
+
+model:
+  # Which trained weights the backend / inference use by default.
+  default_weights: outputs/experiments/full640/models/yolo11n_rdd_full640.pt
+  # Candidates compared in the evaluation study (name -> pretrained checkpoint).
+  candidates:
+    yolo11n: yolo11n.pt
+    yolo11s: yolo11s.pt
+
+training:
+  # Tuned for an 8 GB Apple M1 (MPS): 512 px input, AMP off. Benchmarks on this machine:
+  # AMP on MPS was ~3x slower and swapped memory; 640 px / batch 16 did not fit in RAM.
+  # On a CUDA GPU, imgsz 640 and amp true are recommended.
+  epochs: 60          # EXPERIMENT (baseline 25)
+  imgsz: 640          # EXPERIMENT (baseline 512); RDD India/Czech images are 720/600 px
+  batch: 8            # EXPERIMENT (baseline 16); effective batch stays 64 via nbs gradient accumulation
+  patience: 15        # EXPERIMENT (baseline 10), scaled with the longer schedule
+  amp: auto           # auto -> off on Apple MPS (slower + more memory there), on for CUDA
+  device: auto        # auto -> mps on Apple Silicon, cuda if available, else cpu
+  workers: 2
+  optimizer: auto
+  cos_lr: true
+  close_mosaic: 5
+
+inference:
+  conf_threshold: 0.25
+  iou_threshold: 0.5
+  imgsz: 640          # must match training.imgsz (EXPERIMENT; baseline 512)
+  max_detections: 50
+  device: auto
+
+explainability:
+  # gradcam  : per-detection, gradient-based (HiResCAM-style) on the neck
+  #            feature maps that feed the Detect head (class-discriminative).
+  # eigencam : gradient-free first principal component of a feature map
+  #            (class-agnostic overview; used as a baseline).
+  method: gradcam
+  eigencam_layer: -2         # index into model.model (the last neck block before Detect)
+  colormap: jet
+  overlay_alpha: 0.45
+  blur_kernel: 0             # optional Gaussian smoothing of the heatmap (0 = off)

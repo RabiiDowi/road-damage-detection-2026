@@ -1,0 +1,21 @@
+{
+  "model": "yolo11s",
+  "pretrained": "yolo11s.pt",
+  "run_dir": "/Users/rabii/Desktop/road_damage_detection_2026/outputs/runs/yolo11s_rdd",
+  "weights": "/Users/rabii/Desktop/road_damage_detection_2026/models/yolo11s_rdd.pt",
+  "epochs_requested": 25,
+  "imgsz": 512,
+  "batch": 8,
+  "device": "mps",
+  "amp": false,
+  "fraction": 1.0,
+  "train_time_min": 95.4,
+  "final_metrics": {
+    "metrics/precision(B)": 0.3457,
+    "metrics/recall(B)": 0.3518,
+    "metrics/mAP50(B)": 0.2992,
+    "metrics/mAP50-95(B)": 0.1169,
+    "fitness": 0.1169
+  },
+  "train_time_note": "Paused by user after epoch 8 (38.3 min) and resumed (57.1 min); Ultralytics' time column restarts on resume, so the total was summed by hand."
+}

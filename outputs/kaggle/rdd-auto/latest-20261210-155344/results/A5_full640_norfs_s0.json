@@ -1,0 +1,224 @@
+{
+ "run": "A5_full640_norfs_s0",
+ "exp": "A5_full640_norfs",
+ "seed": 0,
+ "recipe": {
+  "model": "yolo11n.pt",
+  "train": "full_train_unique",
+  "val": "val_ci",
+  "imgsz": 640,
+  "epochs": 60,
+  "batch": 8,
+  "patience": 15,
+  "question": "repeat-factor sampling: effect at fixed data/res/epochs",
+  "optimizer": "auto",
+  "cos_lr": true,
+  "close_mosaic": 5
+ },
+ "status": "complete",
+ "message": "",
+ "cache": "False",
+ "workers": 2,
+ "device": "1",
+ "env": {
+  "python": "3.13.16",
+  "torch": "2.11.0+cu130",
+  "cuda": "13.0",
+  "cudnn": 92700,
+  "ultralytics": "8.4.231",
+  "numpy": "2.1.3",
+  "opencv": "4.14.0",
+  "gpus": [
+   "Tesla T4",
+   "Tesla T4"
+  ]
+ },
+ "sessions": [
+  {
+   "started": 1796907002.144092,
+   "ended": 1796910735.2564518,
+   "epochs_this_session": 61,
+   "mean_epoch_s": 61.5,
+   "status": "complete"
+  }
+ ],
+ "epochs_completed": 60,
+ "best_epoch_by_fitness": 53,
+ "train_time_h": 1.04,
+ "test": {
+  "test_ci": {
+   "weights": "/kaggle/working/runs/A5_full640_norfs_s0/weights/best.pt",
+   "list": "test_ci",
+   "n_images": 452,
+   "imgsz": 640,
+   "overall": {
+    "precision": 0.5365,
+    "recall": 0.4076,
+    "mAP50": 0.4108,
+    "mAP50_95": 0.1618
+   },
+   "per_class": {
+    "longitudinal_crack": {
+     "precision": 0.5165,
+     "recall": 0.4232,
+     "mAP50": 0.4041,
+     "mAP50_95": 0.1578,
+     "instances": 267
+    },
+    "transverse_crack": {
+     "precision": 0.4943,
+     "recall": 0.2466,
+     "mAP50": 0.2337,
+     "mAP50_95": 0.066,
+     "instances": 73
+    },
+    "alligator_crack": {
+     "precision": 0.5998,
+     "recall": 0.5513,
+     "mAP50": 0.58,
+     "mAP50_95": 0.2562,
+     "instances": 174
+    },
+    "pothole": {
+     "precision": 0.5356,
+     "recall": 0.4093,
+     "mAP50": 0.4256,
+     "mAP50_95": 0.1672,
+     "instances": 281
+    }
+   },
+   "operating_point": {
+    "conf": 0.25,
+    "nms_iou": 0.5,
+    "iou_match": 0.5,
+    "longitudinal_crack": {
+     "tp": 89,
+     "fp": 63,
+     "fn": 178,
+     "precision": 0.5855,
+     "recall": 0.3333,
+     "f1": 0.4248
+    },
+    "transverse_crack": {
+     "tp": 12,
+     "fp": 9,
+     "fn": 61,
+     "precision": 0.5714,
+     "recall": 0.1644,
+     "f1": 0.2553
+    },
+    "alligator_crack": {
+     "tp": 81,
+     "fp": 42,
+     "fn": 93,
+     "precision": 0.6585,
+     "recall": 0.4655,
+     "f1": 0.5455
+    },
+    "pothole": {
+     "tp": 84,
+     "fp": 61,
+     "fn": 197,
+     "precision": 0.5793,
+     "recall": 0.2989,
+     "f1": 0.3944
+    },
+    "all": {
+     "tp": 266,
+     "fp": 175,
+     "fn": 529,
+     "precision": 0.6032,
+     "recall": 0.3346,
+     "f1": 0.4304
+    }
+   }
+  },
+  "test_japan": {
+   "weights": "/kaggle/working/runs/A5_full640_norfs_s0/weights/best.pt",
+   "list": "test_japan",
+   "n_images": 1271,
+   "imgsz": 640,
+   "overall": {
+    "precision": 0.2498,
+    "recall": 0.2542,
+    "mAP50": 0.1535,
+    "mAP50_95": 0.0541
+   },
+   "per_class": {
+    "longitudinal_crack": {
+     "precision": 0.1378,
+     "recall": 0.4444,
+     "mAP50": 0.1816,
+     "mAP50_95": 0.0593,
+     "instances": 585
+    },
+    "transverse_crack": {
+     "precision": 0.1642,
+     "recall": 0.1231,
+     "mAP50": 0.0689,
+     "mAP50_95": 0.018,
+     "instances": 577
+    },
+    "alligator_crack": {
+     "precision": 0.5179,
+     "recall": 0.2016,
+     "mAP50": 0.2542,
+     "mAP50_95": 0.0962,
+     "instances": 873
+    },
+    "pothole": {
+     "precision": 0.1792,
+     "recall": 0.2478,
+     "mAP50": 0.1096,
+     "mAP50_95": 0.0427,
+     "instances": 347
+    }
+   },
+   "operating_point": {
+    "conf": 0.25,
+    "nms_iou": 0.5,
+    "iou_match": 0.5,
+    "longitudinal_crack": {
+     "tp": 178,
+     "fp": 586,
+     "fn": 407,
+     "precision": 0.233,
+     "recall": 0.3043,
+     "f1": 0.2639
+    },
+    "transverse_crack": {
+     "tp": 24,
+     "fp": 70,
+     "fn": 553,
+     "precision": 0.2553,
+     "recall": 0.0416,
+     "f1": 0.0715
+    },
+    "alligator_crack": {
+     "tp": 98,
+     "fp": 49,
+     "fn": 775,
+     "precision": 0.6667,
+     "recall": 0.1123,
+     "f1": 0.1922
+    },
+    "pothole": {
+     "tp": 45,
+     "fp": 103,
+     "fn": 302,
+     "precision": 0.3041,
+     "recall": 0.1297,
+     "f1": 0.1818
+    },
+    "all": {
+     "tp": 345,
+     "fp": 808,
+     "fn": 2037,
+     "precision": 0.2992,
+     "recall": 0.1448,
+     "f1": 0.1952
+    }
+   }
+  }
+ }
+}

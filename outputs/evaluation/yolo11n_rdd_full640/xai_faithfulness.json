@@ -1,0 +1,16 @@
+{
+  "images": 40,
+  "detections": 66,
+  "topk_fraction": 0.1,
+  "mean_confidence_drop": {
+    "gradcam": 0.4201,
+    "eigencam": 0.1361,
+    "random": 0.118
+  },
+  "share_of_heatmap_in_box": {
+    "gradcam": 0.8786,
+    "eigencam": 0.0409,
+    "random": 0.0213
+  },
+  "gradcam_beats_random_fraction": 0.9242
+}

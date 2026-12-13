@@ -1,0 +1,17 @@
+{
+ "python": "3.12.12",
+ "platform": "macOS-15.5-arm64-arm-64bit",
+ "machine": "arm64",
+ "torch": "2.15.0",
+ "mps_available": true,
+ "ultralytics": "8.4.231",
+ "numpy": "2.5.5",
+ "opencv": "5.1.0",
+ "scikit_learn": "1.9.1",
+ "scipy": "1.18.1",
+ "node": "v24.21.0",
+ "npm": "11.19.0",
+ "frontend_lockfile": "frontend/package-lock.json (exact versions)",
+ "training_determinism": "seed=42, deterministic=False (Ultralytics/MPS); bit-exact retraining is NOT guaranteed",
+ "note": "Recorded 2026-12-10 for the audit. Evaluation (val/predict) is deterministic: re-running reproduces metrics.json exactly (outputs/evaluation/audit/bootstrap_exact.json, 'check')."
+}
