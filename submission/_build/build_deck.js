@@ -505,7 +505,7 @@ const CHART_TXT = { catAxisLabelFontFace: "+mn-lt", valAxisLabelFontFace: "+mn-l
     "Gupta, A., Dollár, P., Girshick, R. LVIS: A dataset for large vocabulary instance segmentation (repeat-factor sampling). CVPR 2019.",
     "Efron, B., Tibshirani, R. An Introduction to the Bootstrap. Chapman & Hall, 1993.",
     "Guo, C. et al. On calibration of modern neural networks. ICML 2017.",
-    "Platt, J. Probabilistic outputs for support vector machines. Advances in Large Margin Classifiers, 1999.",
+    "Platt, J. C. Probabilities for SV machines. Advances in Large Margin Classifiers, MIT Press, 2000.",
     "Zadrozny, B., Elkan, C. Transforming classifier scores into accurate multiclass probability estimates. KDD 2002.",
     "Küppers, F. et al. Multivariate confidence calibration for object detection. CVPR Workshops 2020.",
     "Brier, G. W. Verification of forecasts expressed in terms of probability. Monthly Weather Review, 1950.",

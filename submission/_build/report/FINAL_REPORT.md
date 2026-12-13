@@ -52,7 +52,7 @@ One-stage detectors predict boxes and classes in a single network pass (Redmon e
 
 ## Confidence calibration
 
-A model is calibrated when, among all predictions with confidence p, a fraction p is correct. Modern neural networks are often mis-calibrated (Guo et al., 2017). Calibration error is usually summarised by the expected calibration error (ECE), which bins predictions by confidence (Naeini et al., 2015), and by the Brier score (Brier, 1950). Post-hoc calibration fits a monotone map on held-out data. Common choices are Platt scaling (Platt, 1999) and isotonic regression (Zadrozny & Elkan, 2002). For object detection, calibration has to be defined relative to a matching criterion between detections and ground truth (Küppers et al., 2020); here a detection counts as correct when it has the right class and an IoU of at least 0.5 with an unmatched ground-truth box.
+A model is calibrated when, among all predictions with confidence p, a fraction p is correct. Modern neural networks are often mis-calibrated (Guo et al., 2017). Calibration error is usually summarised by the expected calibration error (ECE), which bins predictions by confidence (Naeini et al., 2015), and by the Brier score (Brier, 1950). Post-hoc calibration fits a monotone map on held-out data. Common choices are Platt scaling (Platt, 2000) and isotonic regression (Zadrozny & Elkan, 2002). For object detection, calibration has to be defined relative to a matching criterion between detections and ground truth (Küppers et al., 2020); here a detection counts as correct when it has the right class and an IoU of at least 0.5 with an unmatched ground-truth box.
 
 ## Visual explanations and their evaluation
 
@@ -137,7 +137,7 @@ The recipe decisions in Sessions 1 and 2 were informed by test-set results: keep
 
 ## Confidence calibration
 
-The calibration target is the probability that a detection at the deployed operating point is a true positive. For each class $c$, Platt scaling (Platt, 1999) maps a raw score $s$ to
+The calibration target is the probability that a detection at the deployed operating point is a true positive. For each class $c$, Platt scaling (Platt, 2000) maps a raw score $s$ to
 
 $$\hat{p} = \sigma\big(a_c \,\operatorname{logit}(s) + b_c\big), \qquad (3)$$
 
@@ -434,7 +434,7 @@ Naeini, M. P., Cooper, G. F., & Hauskrecht, M. (2015). Obtaining well calibrated
 
 Petsiuk, V., Das, A., & Saenko, K. (2018). RISE: Randomized input sampling for explanation of black-box models. In *Proceedings of the British Machine Vision Conference (BMVC)*. <http://bmvc2018.org/contents/papers/1064.pdf>
 
-Platt, J. C. (1999). Probabilistic outputs for support vector machines and comparisons to regularized likelihood methods. In A. J. Smola, P. Bartlett, B. Schölkopf, & D. Schuurmans (Eds.), *Advances in large margin classifiers* (pp. 61–74). MIT Press.
+Platt, J. C. (2000). Probabilities for SV machines. In A. J. Smola, P. L. Bartlett, B. Schölkopf, & D. Schuurmans (Eds.), *Advances in large margin classifiers* (pp. 61–74). MIT Press. <https://doi.org/10.7551/mitpress/1113.003.0008>
 
 Redmon, J., Divvala, S., Girshick, R., & Farhadi, A. (2016). You only look once: Unified, real-time object detection. In *Proceedings of the IEEE Conference on Computer Vision and Pattern Recognition* (pp. 779–788). <https://doi.org/10.1109/CVPR.2016.91>
 
